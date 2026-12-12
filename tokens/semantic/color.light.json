@@ -1,0 +1,24 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "default": { "$value": "{primitive.color.gray.0}", "$description": "Page background." },
+      "surface": { "$value": "{primitive.color.gray.50}", "$description": "Raised areas such as cards and panels." }
+    },
+    "text": {
+      "default": { "$value": "{primitive.color.gray.900}", "$description": "Body text and headings." },
+      "muted": { "$value": "{primitive.color.gray.600}", "$description": "Secondary text such as captions and metadata." },
+      "on-accent": { "$value": "{primitive.color.gray.0}", "$description": "Text on an accent background." }
+    },
+    "border": {
+      "default": { "$value": "{primitive.color.gray.500}", "$description": "Borders of components such as inputs and cards." }
+    },
+    "accent": {
+      "default": { "$value": "{primitive.color.blue.600}", "$description": "Primary actions and links." },
+      "hover": { "$value": "{primitive.color.blue.700}", "$description": "Hover state of the accent." }
+    },
+    "focus": {
+      "ring": { "$value": "{primitive.color.blue.600}", "$description": "Keyboard focus indicator." }
+    }
+  }
+}
