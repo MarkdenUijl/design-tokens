@@ -36,6 +36,13 @@ export async function loadTheme(theme: Theme): Promise<ResolvedToken[]> {
     },
   });
   const { allTokens } = await sd.getPlatformTokens('css');
+
+  // DTCG requires every token to have a type, set on the token or inherited from a group.
+  const untyped = allTokens.filter((token) => !token.$type).map((token) => token.path.join('.'));
+  if (untyped.length > 0) {
+    throw new Error(`Tokens without a $type (${theme} theme): ${untyped.join(', ')}`);
+  }
+
   return allTokens
     .filter((token) => token.path[0] !== 'primitive')
     .map((token) => {
