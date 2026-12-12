@@ -11,6 +11,8 @@ export interface ResolvedToken {
   /** CSS custom property name without the leading dashes, for example `oo-color-bg-default`. */
   name: string;
   value: string | number;
+  /** The primitive this token refers to, for example `primitive.color.gray.0`, if any. */
+  reference?: string;
 }
 
 const SHARED_SOURCES = [
@@ -36,9 +38,14 @@ export async function loadTheme(theme: Theme): Promise<ResolvedToken[]> {
   const { allTokens } = await sd.getPlatformTokens('css');
   return allTokens
     .filter((token) => token.path[0] !== 'primitive')
-    .map((token) => ({
-      path: token.path.join('.'),
-      name: token.name,
-      value: token.$value as string | number,
-    }));
+    .map((token) => {
+      const original = token.original.$value;
+      const match = typeof original === 'string' ? /^\{(.+)\}$/.exec(original) : null;
+      return {
+        path: token.path.join('.'),
+        name: token.name,
+        value: token.$value as string | number,
+        ...(match ? { reference: match[1] } : {}),
+      };
+    });
 }

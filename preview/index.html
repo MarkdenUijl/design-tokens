@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>oohoo.dev design tokens</title>
+  <meta name="description" content="Preview of the oohoo.dev design tokens: colours, contrast, typography, spacing and radii in light and dark themes.">
+  <link rel="stylesheet" href="{{tokensHref}}">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--oo-color-bg-default);
+      color: var(--oo-color-text-default);
+      font-family: var(--oo-font-family-sans);
+      font-size: var(--oo-font-size-md);
+      line-height: var(--oo-font-line-height-normal);
+    }
+    main { max-width: 64rem; margin: 0 auto; padding: var(--oo-space-8) var(--oo-space-4); }
+    h1, h2, h3 { line-height: var(--oo-font-line-height-tight); }
+    h1 { font-size: var(--oo-font-size-2xl); margin: 0 0 var(--oo-space-2); }
+    h2 { font-size: var(--oo-font-size-xl); margin: var(--oo-space-12) 0 var(--oo-space-4); }
+    h3 { font-size: var(--oo-font-size-lg); margin: 0 0 var(--oo-space-4); }
+    p { margin: 0 0 var(--oo-space-4); }
+    .muted { color: var(--oo-color-text-muted); }
+    code { font-family: var(--oo-font-family-mono); font-size: var(--oo-font-size-sm); }
+    a { color: var(--oo-color-accent-default); }
+    a:hover { color: var(--oo-color-accent-hover); }
+    :focus-visible { outline: 3px solid var(--oo-color-focus-ring); outline-offset: 2px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .grid { display: grid; gap: var(--oo-space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
+    .card {
+      background: var(--oo-color-bg-surface);
+      border: 1px solid var(--oo-color-border-default);
+      border-radius: var(--oo-radius-md);
+      padding: var(--oo-space-6);
+      overflow-x: auto;
+    }
+    table { border-collapse: collapse; width: 100%; font-size: var(--oo-font-size-sm); }
+    th, td { text-align: left; padding: var(--oo-space-2) var(--oo-space-3); border-bottom: 1px solid var(--oo-color-border-default); vertical-align: middle; }
+    .swatch { display: inline-block; width: 2rem; height: 2rem; border-radius: var(--oo-radius-sm); border: 1px solid var(--oo-color-border-default); }
+    tr.fail td { font-weight: var(--oo-font-weight-bold); }
+    td code { white-space: nowrap; }
+
+    .scale { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--oo-space-3); }
+    .scale li { display: grid; grid-template-columns: 18rem 1fr; gap: var(--oo-space-4); align-items: center; }
+    .bar { display: block; height: 1rem; background: var(--oo-color-accent-default); border-radius: var(--oo-radius-sm); }
+    .box { display: block; width: 4rem; height: 4rem; background: var(--oo-color-bg-surface); border: 2px solid var(--oo-color-accent-default); }
+
+    .examples { display: flex; flex-wrap: wrap; gap: var(--oo-space-6); align-items: flex-start; }
+    .button {
+      font: inherit;
+      font-weight: var(--oo-font-weight-medium);
+      background: var(--oo-color-accent-default);
+      color: var(--oo-color-text-on-accent);
+      border: 0;
+      border-radius: var(--oo-radius-md);
+      padding: var(--oo-space-2) var(--oo-space-4);
+      cursor: pointer;
+    }
+    .button:hover { background: var(--oo-color-accent-hover); }
+    label { display: block; font-weight: var(--oo-font-weight-medium); margin-bottom: var(--oo-space-1); }
+    input[type="text"] {
+      font: inherit;
+      color: var(--oo-color-text-default);
+      background: var(--oo-color-bg-default);
+      border: 1px solid var(--oo-color-border-default);
+      border-radius: var(--oo-radius-sm);
+      padding: var(--oo-space-2) var(--oo-space-3);
+    }
+    fieldset { border: 0; padding: 0; margin: var(--oo-space-6) 0 0; display: flex; gap: var(--oo-space-4); flex-wrap: wrap; }
+    legend { font-weight: var(--oo-font-weight-medium); margin-bottom: var(--oo-space-2); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>oohoo.dev design tokens</h1>
+      <p class="muted">Version {{version}}. Every value on this page comes from the published <code>tokens.css</code>.</p>
+      <fieldset>
+        <legend>Theme</legend>
+        <label><input type="radio" name="theme" value="system" checked> System</label>
+        <label><input type="radio" name="theme" value="light"> Light</label>
+        <label><input type="radio" name="theme" value="dark"> Dark</label>
+      </fieldset>
+    </header>
+
+    <h2>Examples</h2>
+    <div class="card examples">
+      <button class="button" type="button">Primary action</button>
+      <p><a href="#colors">A link in body text</a> and <span class="muted">muted secondary text</span>.</p>
+      <div>
+        <label for="example-input">Input field</label>
+        <input id="example-input" type="text" placeholder="Focus me with Tab">
+      </div>
+    </div>
+
+    <h2 id="colors">Colours</h2>
+    <p class="muted">Semantic colour tokens per theme, with the internal primitive each one refers to. Consumers only use the custom properties.</p>
+    <div class="grid">
+{{colorSections}}
+    </div>
+
+    <h2>Contrast</h2>
+    <p>{{contrastSummary}} Text pairs need 4.5:1 and non-text pairs 3:1 (WCAG 2.2 AA).</p>
+    <div class="card">
+{{contrastTable}}
+    </div>
+
+    <h2>Typography</h2>
+    <ul class="scale">
+{{typeScale}}
+    </ul>
+
+    <h2>Spacing</h2>
+    <ul class="scale">
+{{spaceScale}}
+    </ul>
+
+    <h2>Radius</h2>
+    <ul class="scale">
+{{radiusScale}}
+    </ul>
+  </main>
+  <script>
+    for (const input of document.querySelectorAll('input[name="theme"]')) {
+      input.addEventListener('change', () => {
+        if (input.value === 'system') delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = input.value;
+      });
+    }
+  </script>
+{{bodyEnd}}
+</body>
+</html>

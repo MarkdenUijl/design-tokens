@@ -33,6 +33,7 @@
   ],
   "scripts": {
     "build": "node build/build.ts",
+    "dev": "node scripts/dev.ts",
     "check:contrast": "node scripts/check-contrast.ts",
     "test": "vitest run",
     "typecheck": "tsc"
