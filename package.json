@@ -1,0 +1,24 @@
+{
+  "name": "@markdnl/design-tokens",
+  "version": "0.0.0-development",
+  "description": "Design tokens for oohoo.dev: one source, published as hosted CSS and an npm package.",
+  "license": "MIT",
+  "author": "Mark den Uijl",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MarkdenUijl/design-tokens.git"
+  },
+  "homepage": "https://tokens.oohoo.dev",
+  "bugs": {
+    "url": "https://github.com/MarkdenUijl/design-tokens/issues"
+  },
+  "keywords": [
+    "design-tokens",
+    "css-custom-properties",
+    "style-dictionary"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
