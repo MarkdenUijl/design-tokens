@@ -34,8 +34,10 @@
   "scripts": {
     "build": "node build/build.ts",
     "dev": "node scripts/dev.ts",
+    "dev:lan": "node scripts/dev.ts --lan",
     "check:contrast": "node scripts/check-contrast.ts",
     "test": "vitest run",
+    "test:update-snapshots": "vitest run --update",
     "typecheck": "tsc"
   },
   "devDependencies": {

@@ -63,11 +63,22 @@ Requires the Node.js version in `.nvmrc` (`nvm use`).
 ```sh
 npm install
 npm run dev            # preview on http://localhost:4321, rebuilds on every change
-npm test               # unit tests
+npm run dev:lan        # same, but also reachable from other devices on your network
+npm test               # unit tests and output snapshots
 npm run build          # dist/ (package) and dist/site/ (preview page)
 npm run check:contrast # WCAG contrast check for config/contrast-pairs.json
 npm run typecheck
 ```
+
+`npm run dev` only listens on `localhost`, so nothing else on the network can reach it. `npm run dev:lan` deliberately listens on all network interfaces and prints the address to open on a phone or tablet, which is useful to check the tokens on a real device. Only use it on a network you trust; avoid it on public wifi.
+
+### Tests
+
+- `test/contrast.test.ts` checks the WCAG contrast calculation against known reference values.
+- `test/format.test.ts` checks the rules of the CSS and JS output with small, fixed example tokens, so these tests do not change when token values change.
+- `test/output.test.ts` checks the real build: no primitives in the output, the `--oo-` prefix, identical colour names in both themes, the shape of the JS module, and CSS and JS agreeing on every value. It also compares `tokens.css` and `index.d.ts` with stored snapshots in `test/__snapshots__/`.
+
+When a pull request changes token values or the output, the snapshot test fails and shows the difference. If the change is intended, run `npm run test:update-snapshots` and commit the updated snapshots, so the change is visible and reviewed in the pull request.
 
 Pull request titles must be [conventional commits](https://www.conventionalcommits.org/) (`fix:`, `feat:`, `feat!:` ...), because the squashed title decides the next version.
 
