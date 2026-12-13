@@ -41,8 +41,10 @@ describe('contrastRatio', () => {
   });
 
   it('rejects values that are not opaque hex colours', () => {
-    expect(() => contrastRatio('#ffffff80', '#000000')).toThrow();
-    expect(() => contrastRatio('rgb(0 0 0)', '#ffffff')).toThrow();
-    expect(() => contrastRatio('#gggggg', '#ffffff')).toThrow();
+    // Check the message, not just that something throws: an unimplemented
+    // function also throws, which would make this test pass for the wrong reason.
+    expect(() => contrastRatio('#ffffff80', '#000000')).toThrow(/opaque hex colour/);
+    expect(() => contrastRatio('rgb(0 0 0)', '#ffffff')).toThrow(/opaque hex colour/);
+    expect(() => contrastRatio('#gggggg', '#ffffff')).toThrow(/opaque hex colour/);
   });
 });

@@ -26,7 +26,9 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Unit tests
+      # On GitHub (CI=true) Vitest never writes snapshots: a missing or outdated
+      # snapshot fails this step, so an out-of-date snapshot cannot be merged.
+      - name: Unit tests and output snapshot
         run: npm test
 
       - name: Build (fails on broken references or tokens without a $type)
