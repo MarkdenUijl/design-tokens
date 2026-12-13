@@ -1,0 +1,33 @@
+{
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "$description": "Internal colour scales. Never referenced by consumers; only semantic tokens point here.",
+      "gray": {
+        "0": { "$value": "#ffffff" },
+        "50": { "$value": "#f7f7f8" },
+        "100": { "$value": "#eeeef0" },
+        "200": { "$value": "#dcdce0" },
+        "300": { "$value": "#c2c2c8" },
+        "400": { "$value": "#9a9aa3" },
+        "500": { "$value": "#75757e" },
+        "600": { "$value": "#5b5b63" },
+        "700": { "$value": "#45454c" },
+        "800": { "$value": "#2e2e33" },
+        "900": { "$value": "#1c1c20" },
+        "950": { "$value": "#121215" }
+      },
+      "blue": {
+        "100": { "$value": "#e0e7ff" },
+        "200": { "$value": "#c3d0ff" },
+        "300": { "$value": "#9db2ff" },
+        "400": { "$value": "#7590ff" },
+        "500": { "$value": "#4f6bed" },
+        "600": { "$value": "#3b54d1" },
+        "700": { "$value": "#2f43a8" },
+        "800": { "$value": "#263682" },
+        "900": { "$value": "#1e2a63" }
+      }
+    }
+  }
+}

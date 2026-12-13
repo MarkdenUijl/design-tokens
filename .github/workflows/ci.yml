@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # On GitHub (CI=true) Vitest never writes snapshots: a missing or outdated
+      # snapshot fails this step, so an out-of-date snapshot cannot be merged.
+      - name: Unit tests and output snapshot
+        run: npm test
+
+      - name: Build (fails on broken references or tokens without a $type)
+        run: npm run build
+
+      - name: WCAG contrast check
+        run: npm run check:contrast

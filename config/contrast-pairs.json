@@ -1,0 +1,16 @@
+{
+  "$description": "Colour pairs that must meet WCAG 2.2 AA in every theme. Text: 4.5:1. Non-text UI (borders, focus indicators): 3:1.",
+  "pairs": [
+    { "foreground": "color.text.default", "background": "color.bg.default", "minimum": 4.5 },
+    { "foreground": "color.text.default", "background": "color.bg.surface", "minimum": 4.5 },
+    { "foreground": "color.text.muted", "background": "color.bg.default", "minimum": 4.5 },
+    { "foreground": "color.text.muted", "background": "color.bg.surface", "minimum": 4.5 },
+    { "foreground": "color.text.on-accent", "background": "color.accent.default", "minimum": 4.5 },
+    { "foreground": "color.text.on-accent", "background": "color.accent.hover", "minimum": 4.5 },
+    { "foreground": "color.accent.default", "background": "color.bg.default", "minimum": 4.5 },
+    { "foreground": "color.border.default", "background": "color.bg.default", "minimum": 3 },
+    { "foreground": "color.border.default", "background": "color.bg.surface", "minimum": 3 },
+    { "foreground": "color.focus.ring", "background": "color.bg.default", "minimum": 3 },
+    { "foreground": "color.focus.ring", "background": "color.bg.surface", "minimum": 3 }
+  ]
+}
