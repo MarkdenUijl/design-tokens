@@ -73,12 +73,23 @@ function scaleList(tokens: ResolvedToken[], render: (t: ResolvedToken) => string
     .join('\n');
 }
 
+/**
+ * Describes which version the page shows. Locally the package version is the
+ * placeholder 0.0.0-development; semantic-release sets the real version when it
+ * releases, so the hosted page shows the released version.
+ */
+export function versionLabel(version: string): string {
+  return version.includes('development')
+    ? 'Local development build, not a released version. Values come from the tokens.css built from your working copy.'
+    : `Version ${version}. Every value on this page comes from the published tokens.css.`;
+}
+
 export function renderPreview(input: PreviewInput): string {
   const shared = input.byTheme.light;
   const failures = input.contrast.filter((r) => !r.passes).length;
   const replacements: Record<string, string> = {
     tokensHref: escapeHtml(input.tokensHref),
-    version: escapeHtml(input.version),
+    versionLabel: escapeHtml(versionLabel(input.version)),
     colorSections: (Object.keys(input.byTheme) as Theme[])
       .map((theme) => colorSection(theme, input.byTheme[theme]))
       .join('\n'),
