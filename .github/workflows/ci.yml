@@ -58,3 +58,22 @@ jobs:
       # the built preview page, in light, dark and at phone width.
       - name: Accessibility tests
         run: npm run test:a11y
+
+  workflows:
+    name: Lint workflows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # actionlint checks the workflow files themselves: YAML syntax, expression
+      # types, action inputs and, through shellcheck (preinstalled on the runner),
+      # the shell scripts in run: steps. A broken workflow file never starts, so
+      # without this check such an error only shows up after the merge.
+      - name: Download actionlint
+        id: actionlint
+        shell: bash
+        run: bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12
+
+      - name: Check workflow files
+        shell: bash
+        run: ${{ steps.actionlint.outputs.executable }} -color
