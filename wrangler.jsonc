@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Assets-only Worker: there is no script; Cloudflare serves the files in
+  // assets.directory as they are, including the _headers file (ADR 0001).
+  "name": "design-tokens",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./dist/site"
+  },
+  // Production is served on the custom domain below.
+  "routes": [{ "pattern": "tokens.oohoo.dev", "custom_domain": true }],
+  // Every uploaded version gets its own preview URL on workers.dev; pull
+  // requests use a stable alias (pr-<number>), see .github/workflows/preview.yml.
+  "workers_dev": true,
+  "preview_urls": true
+}

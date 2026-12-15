@@ -30,7 +30,10 @@ function colorSection(theme: Theme, tokens: ResolvedToken[]): string {
         </tr>`,
     )
     .join('\n');
-  return `    <section class="card" aria-labelledby="colors-${theme}">
+  // tabindex="0": the table can be wider than the card, and a scrollable
+  // region must be reachable with the keyboard (WCAG 2.1.1, axe rule
+  // scrollable-region-focusable).
+  return `    <section class="card" tabindex="0" aria-labelledby="colors-${theme}">
       <h3 id="colors-${theme}">${theme === 'light' ? 'Light' : 'Dark'} theme</h3>
       <table>
         <thead><tr><th scope="col"><span class="visually-hidden">Swatch</span></th><th scope="col">Custom property</th><th scope="col">Value</th><th scope="col">Primitive</th></tr></thead>
