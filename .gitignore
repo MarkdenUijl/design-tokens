@@ -137,3 +137,7 @@ dist
 
 # Wrangler local state
 .wrangler/
+
+# Playwright reports
+playwright-report/
+test-results/

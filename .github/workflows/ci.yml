@@ -36,3 +36,25 @@ jobs:
 
       - name: WCAG contrast check
         run: npm run check:contrast
+
+  accessibility:
+    name: Accessibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      # axe (WCAG 2.2 A and AA, every violation fails) and keyboard tests on
+      # the built preview page, in light, dark and at phone width.
+      - name: Accessibility tests
+        run: npm run test:a11y
