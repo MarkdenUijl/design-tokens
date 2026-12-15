@@ -32,7 +32,8 @@ jobs:
         run: npm run build
 
       - name: Keep previews out of search engines
-        run: printf '/*\n  X-Robots-Tag: noindex\n' > dist/site/_headers
+        run: |
+          printf '/*\n  X-Robots-Tag: noindex\n' > dist/site/_headers
 
       - name: Upload preview version
         id: upload
@@ -40,6 +41,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          # Without pipefail, a failing wrangler would be hidden by tee.
+          set -o pipefail
           npx wrangler versions upload \
             --preview-alias "pr-${{ github.event.pull_request.number }}" \
             --message "PR #${{ github.event.pull_request.number }} at ${GITHUB_SHA::7}" 2>&1 | tee upload.log
