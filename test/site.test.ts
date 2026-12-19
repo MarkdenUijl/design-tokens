@@ -87,6 +87,6 @@ describe('planSite', () => {
   });
 
   it('V5: refuses to plan a site without any stable version', async () => {
-    await expect(planSite([v('0.0.0-bootstrap')], fetchCss)).rejects.toThrow(/no stable version/i);
+    await expect(planSite([v('0.0.0-bootstrap')], fetchCss)).rejects.toThrow(/refusing to deploy a site without tokens/);
   });
 });

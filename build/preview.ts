@@ -10,6 +10,8 @@ export interface PreviewInput {
   tokensHref: string;
   /** Extra markup before </body>, used by the local dev server for live reload. */
   bodyEnd?: string;
+  /** Release details for the hosted site; absent for a local build. */
+  release?: ReleaseInfo;
 }
 
 export function escapeHtml(text: string): string {
@@ -89,8 +91,20 @@ export function versionLabel(version: string): string {
 }
 
 /** Release date, release notes and available majors; empty for a local build. */
-export function releaseDetails(_release: ReleaseInfo | undefined): string {
-  throw new Error('Not implemented yet');
+export function releaseDetails(release: ReleaseInfo | undefined): string {
+  if (!release) return '';
+  const majors = release.majors
+    .map(
+      (m) =>
+        `        <li><a href="${escapeHtml(m.path)}"><code>${escapeHtml(m.path)}</code></a>: ${escapeHtml(m.version)} (${m.current ? 'current' : 'frozen'})</li>`,
+    )
+    .join('\n');
+  // At the end of the page, so the Tab order of the examples stays the same.
+  return `    <h2 id="versions">Versions</h2>
+    <p>Released on <time datetime="${escapeHtml(release.date)}">${escapeHtml(release.date)}</time>. <a href="${escapeHtml(release.notesUrl)}">Release notes for ${escapeHtml(release.version)}</a>.</p>
+    <ul>
+${majors}
+    </ul>`;
 }
 
 export function renderPreview(input: PreviewInput): string {
@@ -98,7 +112,8 @@ export function renderPreview(input: PreviewInput): string {
   const failures = input.contrast.filter((r) => !r.passes).length;
   const replacements: Record<string, string> = {
     tokensHref: escapeHtml(input.tokensHref),
-    versionLabel: escapeHtml(versionLabel(input.version)),
+    versionLabel: escapeHtml(versionLabel(input.release?.version ?? input.version)),
+    releaseDetails: releaseDetails(input.release),
     colorSections: (Object.keys(input.byTheme) as Theme[])
       .map((theme) => colorSection(theme, input.byTheme[theme]))
       .join('\n'),

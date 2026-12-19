@@ -49,4 +49,8 @@ describe('currentMajor', () => {
   it('V4: is the highest major that has a usable version', () => {
     expect(currentMajor(latestPerMajor([v('1.0.0'), v('2.0.0'), v('3.1.0')]))).toBe(3);
   });
+
+  it('V4b: has no answer when nothing is servable', () => {
+    expect(() => currentMajor(latestPerMajor([v('0.0.0-bootstrap')]))).toThrow(/no stable version/i);
+  });
 });
