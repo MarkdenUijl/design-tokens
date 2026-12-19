@@ -1,4 +1,5 @@
 import type { ContrastResult } from './contrast-pairs.ts';
+import type { ReleaseInfo } from './site.ts';
 import type { ResolvedToken, Theme } from './tokens.ts';
 
 export interface PreviewInput {
@@ -85,6 +86,11 @@ export function versionLabel(version: string): string {
   return version.includes('development')
     ? 'Local development build, not a released version. Values come from the tokens.css built from your working copy.'
     : `Version ${version}. Every value on this page comes from the published tokens.css.`;
+}
+
+/** Release date, release notes and available majors; empty for a local build. */
+export function releaseDetails(_release: ReleaseInfo | undefined): string {
+  throw new Error('Not implemented yet');
 }
 
 export function renderPreview(input: PreviewInput): string {
