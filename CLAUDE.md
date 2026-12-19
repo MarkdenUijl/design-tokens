@@ -35,4 +35,4 @@ Releases are fully automated after a merge to `main` (ADR 0001).
 
 ## Quality checks
 
-Every pull request must pass: build, DTCG validation, WCAG AA contrast check for the configured colour pairs in both themes, unit tests and the pull request title check.
+Every pull request must pass: build, DTCG validation, WCAG AA contrast check for the configured colour pairs in both themes, unit tests with the output snapshot, accessibility tests (axe for WCAG 2.2 A and AA, and keyboard operation) and the pull request title check. Do not weaken or skip an accessibility rule to make a test pass; fix the page instead.

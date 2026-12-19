@@ -45,6 +45,10 @@
 
     .scale { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--oo-space-3); }
     .scale li { display: grid; grid-template-columns: 18rem 1fr; gap: var(--oo-space-4); align-items: center; }
+    /* On narrow screens the name and the sample stack, so nothing overflows the page. */
+    @media (max-width: 40rem) {
+      .scale li { grid-template-columns: 1fr; gap: var(--oo-space-1); }
+    }
     .bar { display: block; height: 1rem; background: var(--oo-color-accent-default); border-radius: var(--oo-radius-sm); }
     .box { display: block; width: 4rem; height: 4rem; background: var(--oo-color-bg-surface); border: 2px solid var(--oo-color-accent-default); }
 
@@ -102,9 +106,9 @@
 {{colorSections}}
     </div>
 
-    <h2>Contrast</h2>
+    <h2 id="contrast">Contrast</h2>
     <p>{{contrastSummary}} Text pairs need 4.5:1 and non-text pairs 3:1 (WCAG 2.2 AA).</p>
-    <div class="card">
+    <div class="card" tabindex="0" role="region" aria-labelledby="contrast">
 {{contrastTable}}
     </div>
 

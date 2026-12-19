@@ -65,6 +65,7 @@ npm install
 npm run dev            # preview on http://localhost:4321, rebuilds on every change
 npm run dev:lan        # same, but also reachable from other devices on your network
 npm test               # unit tests and output snapshots
+npm run test:a11y      # accessibility tests in a real browser (builds first)
 npm run build          # dist/ (package) and dist/site/ (preview page)
 npm run check:contrast # WCAG contrast check for config/contrast-pairs.json
 npm run typecheck
@@ -77,6 +78,8 @@ npm run typecheck
 - `test/contrast.test.ts` checks the WCAG contrast calculation against known reference values.
 - `test/format.test.ts` checks the rules of the CSS and JS output with small, fixed example tokens, so these tests do not change when token values change.
 - `test/output.test.ts` checks the real build: no primitives in the output, the `--oo-` prefix, identical colour names in both themes, the shape of the JS module, and CSS and JS agreeing on every value. It also compares `tokens.css` and `index.d.ts` with stored snapshots in `test/__snapshots__/`.
+
+- `a11y/preview.a11y.ts` runs in a real browser (Playwright) against the built preview page: an axe scan for WCAG 2.2 A and AA in the light theme, the dark theme, a manually chosen dark theme and at phone width (every violation fails), plus keyboard tests for Tab order, visible focus, the theme choice (arrow keys and Space) and Enter and Space on the examples. Run them with `npm run test:a11y`; the first time, install the browser with `npx playwright install chromium`.
 
 When a pull request changes token values or the output, the snapshot test fails and shows the difference. If the change is intended, run `npm run test:update-snapshots` and commit the updated snapshots, so the change is visible and reviewed in the pull request.
 

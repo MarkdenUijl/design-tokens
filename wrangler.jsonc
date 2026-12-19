@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Assets-only Worker: there is no script; Cloudflare serves the files in
+  // assets.directory as they are, including the _headers file (ADR 0001).
+  "name": "design-tokens",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./dist/site"
+  },
+  // Production is served on the custom domain below.
+  "routes": [{ "pattern": "tokens.oohoo.dev", "custom_domain": true }],
+  // Pull requests get a Worker Preview (pr-<number>) on workers.dev, created
+  // and deleted by .github/workflows/preview.yml. Previews take their settings
+  // from the previews block, not from the production settings above; this
+  // assets-only Worker has no bindings or variables, so the block is empty.
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {}
+}
