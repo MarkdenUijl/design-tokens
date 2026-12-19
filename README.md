@@ -85,6 +85,12 @@ When a pull request changes token values or the output, the snapshot test fails 
 
 Pull request titles must be [conventional commits](https://www.conventionalcommits.org/) (`fix:`, `feat:`, `feat!:` ...), because the squashed title decides the next version.
 
+## Security
+
+The published package has no runtime dependencies: it contains only generated CSS and a JavaScript module. CI runs `npm audit --omit=dev --audit-level=moderate` on every pull request, so a vulnerable runtime dependency would block the merge.
+
+`npm audit` without `--omit=dev` currently reports moderate findings in `glob`, which Style Dictionary bundles. They affect the build tooling only, run on our own fixed file patterns, and never reach the published package. They are accepted on purpose; do not run `npm audit fix --force`, which downgrades Style Dictionary. The finding is revisited when Style Dictionary ships a fixed version.
+
 ## AI assistance
 
 This repository is developed with AI assistance. [`CLAUDE.md`](CLAUDE.md) records the conventions and boundaries that AI tools work within, and each ADR has a "Role of AI" section describing what was proposed by AI and what was decided by me.
