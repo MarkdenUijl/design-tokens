@@ -7,6 +7,7 @@ export interface PreviewInput {
   byTheme: Record<Theme, ResolvedToken[]>;
   contrast: ContrastResult[];
   version: string;
+  /** Stylesheet of a local build. A released page uses release.tokensHref instead. */
   tokensHref: string;
   /** Extra markup before </body>, used by the local dev server for live reload. */
   bodyEnd?: string;
@@ -111,7 +112,8 @@ export function renderPreview(input: PreviewInput): string {
   const shared = input.byTheme.light;
   const failures = input.contrast.filter((r) => !r.passes).length;
   const replacements: Record<string, string> = {
-    tokensHref: escapeHtml(input.tokensHref),
+    // One source of truth: the release decides which stylesheet it belongs to.
+    tokensHref: escapeHtml(input.release?.tokensHref ?? input.tokensHref),
     versionLabel: escapeHtml(versionLabel(input.release?.version ?? input.version)),
     releaseDetails: releaseDetails(input.release),
     colorSections: (Object.keys(input.byTheme) as Theme[])
