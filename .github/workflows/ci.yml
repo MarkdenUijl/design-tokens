@@ -23,6 +23,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Only the dependencies that consumers of the package install. Known
+      # build-time findings (in tooling such as Style Dictionary) are accepted
+      # on purpose; see "Security" in the README.
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=moderate
+
       - name: Typecheck
         run: npm run typecheck
 
