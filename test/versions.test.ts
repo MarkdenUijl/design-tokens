@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { currentMajor, latestPerMajor, majorPath, type PublishedVersion } from '../build/versions.ts';
+import { currentMajor, latestPerMajor, majorPath, releasedVersion, type PublishedVersion } from '../build/versions.ts';
 
 // Helper: published versions as npm reports them (version, publish date, deprecated or not).
 const v = (version: string, deprecated = false): PublishedVersion => ({
@@ -52,5 +52,23 @@ describe('currentMajor', () => {
 
   it('V4b: has no answer when nothing is servable', () => {
     expect(() => currentMajor(latestPerMajor([v('0.0.0-bootstrap')]))).toThrow(/no stable version/i);
+  });
+});
+
+describe('releasedVersion', () => {
+  it('T1: reads the version from the release tag', () => {
+    expect(releasedVersion(['v1.2.0'])).toBe('1.2.0');
+  });
+
+  it('T2: finds nothing when the commit is not a release, so nothing is deployed', () => {
+    expect(releasedVersion([])).toBeUndefined();
+  });
+
+  it('T3: ignores other tags', () => {
+    expect(releasedVersion(['foo', 'v1.2.0'])).toBe('1.2.0');
+  });
+
+  it('T4: ignores pre-release tags; main only makes stable releases', () => {
+    expect(releasedVersion(['v1.2.0-beta.1'])).toBeUndefined();
   });
 });

@@ -39,15 +39,36 @@
     "test": "vitest run",
     "test:update-snapshots": "vitest run --update",
     "typecheck": "tsc",
-    "test:a11y": "npm run build && playwright test"
+    "test:a11y": "npm run build && npm run build:fixture && playwright test",
+    "build:fixture": "node scripts/fixture-site.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
+    "@semantic-release/commit-analyzer": "^14.0.0",
     "@types/node": "^26.6.12",
+    "conventional-changelog-conventionalcommits": "^10.4.3",
+    "semantic-release": "^26.0.3",
     "style-dictionary": "^5.8.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "wrangler": "^4.173.1"
+  },
+  "release": {
+    "branches": [
+      "main"
+    ],
+    "plugins": [
+      [
+        "@semantic-release/commit-analyzer",
+        {}
+      ],
+      [
+        "@semantic-release/release-notes-generator",
+        {}
+      ],
+      "@semantic-release/npm",
+      "@semantic-release/github"
+    ]
   }
 }

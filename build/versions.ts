@@ -52,3 +52,12 @@ export function currentMajor(latest: Map<number, PublishedVersion>): number {
   if (latest.size === 0) throw new Error('No stable version published yet.');
   return Math.max(...latest.keys());
 }
+
+/**
+ * The version released by the current commit, read from the git tags that
+ * point at it (semantic-release tags a release as v<version>). Undefined when
+ * the commit is not a release, so nothing is deployed.
+ */
+export function releasedVersion(_tags: string[]): string | undefined {
+  throw new Error('Not implemented yet');
+}
