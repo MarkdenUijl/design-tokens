@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { evaluateContrast, loadContrastPairs } from './contrast-pairs.ts';
 import { toCss, toDts, toJs, toModuleData } from './format.ts';
 import { renderPreview } from './preview.ts';
+import type { ReleaseInfo } from './site.ts';
 import { loadTheme, THEMES, type ResolvedToken, type Theme } from './tokens.ts';
 
 const ROOT = new URL('../', import.meta.url);
@@ -20,8 +21,7 @@ export interface BuildOptions {
  * serves tokens.css from published npm versions (ADR 0001).
  */
 export async function buildAll(options: BuildOptions = {}): Promise<{ tokenCount: number }> {
-  const byTheme = {} as Record<Theme, ResolvedToken[]>;
-  for (const theme of THEMES) byTheme[theme] = await loadTheme(theme);
+  const byTheme = await loadAllThemes();
 
   const css = toCss(byTheme, BANNER);
   const data = toModuleData(byTheme);
@@ -31,16 +31,38 @@ export async function buildAll(options: BuildOptions = {}): Promise<{ tokenCount
   await writeFile(new URL('index.d.ts', DIST), toDts(data, BANNER));
 
   const pkg = JSON.parse(await readFile(new URL('package.json', ROOT), 'utf8')) as { version: string };
-  const html = renderPreview({
-    template: await readFile(new URL('preview/index.html', ROOT), 'utf8'),
-    byTheme,
-    contrast: evaluateContrast(await loadContrastPairs(), byTheme),
+  const html = await renderPage(byTheme, {
     version: pkg.version,
-    tokensHref: 'tokens.css',
     ...(options.bodyEnd ? { bodyEnd: options.bodyEnd } : {}),
   });
   await writeFile(new URL('tokens.css', SITE), css);
   await writeFile(new URL('index.html', SITE), html);
 
   return { tokenCount: byTheme.light.length };
+}
+
+/**
+ * Renders the preview page. Without a release it is the local build, which
+ * loads the tokens.css next to it; with a release it loads that release's path.
+ */
+export async function renderPage(
+  byTheme: Record<Theme, ResolvedToken[]>,
+  options: { version: string; release?: ReleaseInfo; bodyEnd?: string },
+): Promise<string> {
+  return renderPreview({
+    template: await readFile(new URL('preview/index.html', ROOT), 'utf8'),
+    byTheme,
+    contrast: evaluateContrast(await loadContrastPairs(), byTheme),
+    version: options.version,
+    tokensHref: 'tokens.css',
+    ...(options.release ? { release: options.release } : {}),
+    ...(options.bodyEnd ? { bodyEnd: options.bodyEnd } : {}),
+  });
+}
+
+/** The resolved tokens of every theme. */
+export async function loadAllThemes(): Promise<Record<Theme, ResolvedToken[]>> {
+  const byTheme = {} as Record<Theme, ResolvedToken[]>;
+  for (const theme of THEMES) byTheme[theme] = await loadTheme(theme);
+  return byTheme;
 }

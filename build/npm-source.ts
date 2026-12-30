@@ -19,8 +19,13 @@ export interface CurrentRelease {
 }
 
 /** Every published version with its publish date and deprecation state. */
-export function parsePackument(_packument: Packument): PublishedVersion[] {
-  throw new Error('Not implemented yet');
+export function parsePackument(packument: Packument): PublishedVersion[] {
+  return Object.entries(packument.versions).map(([version, info]) => {
+    const date = packument.time[version];
+    if (!date) throw new Error(`Missing publish time for ${version}`);
+    // npm undoes a deprecation by setting an empty message.
+    return { version, date, deprecated: Boolean(info.deprecated) };
+  });
 }
 
 /**
@@ -28,11 +33,16 @@ export function parsePackument(_packument: Packument): PublishedVersion[] {
  * right after publishing.
  */
 export function withRelease(
-  _versions: PublishedVersion[],
-  _release: Pick<CurrentRelease, 'version' | 'date'>,
-  _log: (message: string) => void = console.log,
+  versions: PublishedVersion[],
+  release: Pick<CurrentRelease, 'version' | 'date'>,
+  log: (message: string) => void = console.log,
 ): PublishedVersion[] {
-  throw new Error('Not implemented yet');
+  if (versions.some((p) => p.version === release.version)) {
+    // Normal when the registry is quick, and when a failed deploy is re-run.
+    log(`${release.version} is already in the registry; using the registry entry.`);
+    return versions;
+  }
+  return [...versions, { version: release.version, date: release.date, deprecated: false }];
 }
 
 /**
@@ -40,8 +50,8 @@ export function withRelease(
  * the published npm package for every other version.
  */
 export function cssSource(
-  _release: Pick<CurrentRelease, 'version' | 'css'>,
-  _fetchFromNpm: (version: string) => Promise<string>,
+  release: Pick<CurrentRelease, 'version' | 'css'>,
+  fetchFromNpm: (version: string) => Promise<string>,
 ): (version: string) => Promise<string> {
-  throw new Error('Not implemented yet');
+  return async (version) => (version === release.version ? release.css : fetchFromNpm(version));
 }

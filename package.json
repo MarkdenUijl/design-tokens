@@ -29,7 +29,9 @@
     "./tokens.css": "./dist/tokens.css"
   },
   "files": [
-    "dist"
+    "dist/tokens.css",
+    "dist/index.js",
+    "dist/index.d.ts"
   ],
   "scripts": {
     "build": "node build/build.ts",
@@ -40,7 +42,8 @@
     "test:update-snapshots": "vitest run --update",
     "typecheck": "tsc",
     "test:a11y": "npm run build && npm run build:fixture && playwright test",
-    "build:fixture": "node scripts/fixture-site.ts"
+    "build:fixture": "node scripts/fixture-site.ts",
+    "prepack": "npm run build"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -61,11 +64,15 @@
     "plugins": [
       [
         "@semantic-release/commit-analyzer",
-        {}
+        {
+          "preset": "conventionalcommits"
+        }
       ],
       [
         "@semantic-release/release-notes-generator",
-        {}
+        {
+          "preset": "conventionalcommits"
+        }
       ],
       "@semantic-release/npm",
       "@semantic-release/github"

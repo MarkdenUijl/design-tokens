@@ -1,7 +1,9 @@
 // Writes the hosted site for a release: planSite decides what it contains,
 // the npm source supplies the versions and their CSS.
-import type { CurrentRelease } from './npm-source.ts';
-import type { ReleaseInfo } from './site.ts';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { cssSource, withRelease, type CurrentRelease } from './npm-source.ts';
+import { loadAllThemes, renderPage } from './run.ts';
+import { planSite, type ReleaseInfo } from './site.ts';
 import type { PublishedVersion } from './versions.ts';
 
 export interface AssembleOptions {
@@ -17,6 +19,17 @@ export interface AssembleOptions {
 }
 
 /** Writes tokens.css per major, _headers and the preview page into outDir. */
-export async function assembleSite(_options: AssembleOptions): Promise<ReleaseInfo> {
-  throw new Error('Not implemented yet');
+export async function assembleSite(options: AssembleOptions): Promise<ReleaseInfo> {
+  const versions = withRelease(options.versions, options.release, options.log);
+  const plan = await planSite(versions, cssSource(options.release, options.fetchFromNpm));
+  const files = {
+    ...plan.files,
+    'index.html': await renderPage(await loadAllThemes(), { version: plan.release.version, release: plan.release }),
+  };
+  for (const [name, content] of Object.entries(files)) {
+    const target = new URL(name, options.outDir);
+    await mkdir(new URL('./', target), { recursive: true });
+    await writeFile(target, content);
+  }
+  return plan.release;
 }

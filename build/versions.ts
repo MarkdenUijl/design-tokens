@@ -58,6 +58,10 @@ export function currentMajor(latest: Map<number, PublishedVersion>): number {
  * point at it (semantic-release tags a release as v<version>). Undefined when
  * the commit is not a release, so nothing is deployed.
  */
-export function releasedVersion(_tags: string[]): string | undefined {
-  throw new Error('Not implemented yet');
+export function releasedVersion(tags: string[]): string | undefined {
+  for (const tag of tags) {
+    const version = tag.trim().replace(/^v/, '');
+    if (tag.trim().startsWith('v') && parts(version)) return version;
+  }
+  return undefined;
 }
