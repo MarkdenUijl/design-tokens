@@ -46,6 +46,13 @@ jobs:
       - name: Verify dependency signatures and provenance
         run: npm audit signatures
 
+      # semantic-release pushes the tag before it publishes to npm. If a run is
+      # re-run after a failure, the tag is already there; comparing the tags
+      # before and after tells a new release from a re-run.
+      - name: Tags before the release
+        id: before
+        run: echo "tags=$(git tag --points-at HEAD | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+
       - name: Release (version, tag, GitHub release, npm)
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -53,15 +60,22 @@ jobs:
 
       - name: Find the released version
         id: released
+        env:
+          TAGS_BEFORE: ${{ steps.before.outputs.tags }}
         run: node scripts/released-version.ts
 
       - name: Assemble the site
         if: steps.released.outputs.version != ''
         env:
           VERSION: ${{ steps.released.outputs.version }}
+          NEW_IN_THIS_RUN: ${{ steps.released.outputs.new_in_this_run }}
         run: |
           npm run build
-          node scripts/assemble-site.ts "$VERSION"
+          if [ "$NEW_IN_THIS_RUN" = "true" ]; then
+            node scripts/assemble-site.ts "$VERSION"
+          else
+            node scripts/assemble-site.ts "$VERSION" --require-published
+          fi
 
       - name: Deploy to tokens.oohoo.dev
         if: steps.released.outputs.version != ''

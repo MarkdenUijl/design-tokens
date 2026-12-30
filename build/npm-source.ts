@@ -37,9 +37,13 @@ export function withRelease(
   versions: PublishedVersion[],
   release: Pick<CurrentRelease, 'version' | 'date'>,
   log: (message: string) => void = console.log,
-  _requirePublished = false,
+  requirePublished = false,
 ): PublishedVersion[] {
-  if (versions.some((p) => p.version === release.version)) {
+  const listed = versions.some((p) => p.version === release.version);
+  if (requirePublished && !listed) {
+    throw new Error(`${release.version} is not in the npm registry; refusing to deploy a version that was never published`);
+  }
+  if (listed) {
     // Normal when the registry is quick, and when a failed deploy is re-run.
     log(`${release.version} is already in the registry; using the registry entry.`);
     return versions;

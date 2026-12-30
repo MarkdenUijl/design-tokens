@@ -77,6 +77,8 @@ export interface RunRelease {
  * Compares the tags on the current commit before and after semantic-release.
  * A tag that only appears afterwards was created, and published, in this run.
  */
-export function releaseInRun(_tagsBefore: string[], _tagsAfter: string[]): RunRelease | undefined {
-  throw new Error('Not implemented yet');
+export function releaseInRun(tagsBefore: string[], tagsAfter: string[]): RunRelease | undefined {
+  const version = releasedVersion(tagsAfter);
+  if (!version) return undefined;
+  return { version, newInThisRun: !tagsBefore.map((tag) => tag.trim()).includes(`v${version}`) };
 }

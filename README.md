@@ -79,7 +79,7 @@ Releases are automated ([ADR 0001](docs/adr/0001-release-and-deployment-automati
 
 `build:`, `ci:`, `docs:`, `test:` and `chore:` titles do not release anything.
 
-If the deploy fails after npm has published, re-run the failed workflow: it recognises the release from its tag and deploys it again.
+If the deploy fails after npm has published, re-run the failed workflow: it recognises the release from its tag and deploys it again. On a re-run the version must already be on npm; if publishing itself failed, the deploy stops instead of serving a version that was never published.
 
 ## Development
 

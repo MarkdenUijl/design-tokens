@@ -16,11 +16,13 @@ export interface AssembleOptions {
   /** Directory to write the site to. */
   outDir: URL;
   log?: (message: string) => void;
+  /** On a re-run of the workflow the release must already be on npm (see withRelease). */
+  requirePublished?: boolean;
 }
 
 /** Writes tokens.css per major, _headers and the preview page into outDir. */
 export async function assembleSite(options: AssembleOptions): Promise<ReleaseInfo> {
-  const versions = withRelease(options.versions, options.release, options.log);
+  const versions = withRelease(options.versions, options.release, options.log, options.requirePublished);
   const plan = await planSite(versions, cssSource(options.release, options.fetchFromNpm));
   const files = {
     ...plan.files,
