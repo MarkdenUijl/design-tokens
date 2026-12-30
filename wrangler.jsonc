@@ -7,13 +7,15 @@
   "assets": {
     "directory": "./dist/site"
   },
-  // Production is served on the custom domain below.
+  // Production is served only on the custom domain below, not on workers.dev.
   "routes": [{ "pattern": "tokens.oohoo.dev", "custom_domain": true }],
+  "workers_dev": false,
   // Pull requests get a Worker Preview (pr-<number>) on workers.dev, created
-  // and deleted by .github/workflows/preview.yml. Previews take their settings
-  // from the previews block, not from the production settings above; this
-  // assets-only Worker has no bindings or variables, so the block is empty.
-  "workers_dev": true,
+  // and deleted by .github/workflows/preview.yml. Cloudflare configures
+  // production and Preview workers.dev URLs separately, so preview_urls keeps
+  // them working. Previews take their settings from the previews block, not
+  // from the production settings above; this assets-only Worker has no
+  // bindings or variables, so the block is empty.
   "preview_urls": true,
   "previews": {}
 }
