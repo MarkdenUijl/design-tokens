@@ -58,6 +58,23 @@ describe('withRelease', () => {
   });
 });
 
+describe('withRelease on a re-run', () => {
+  const listed = parsePackumentSafe();
+  const release = { version: '1.2.0', date: '2026-12-22T10:00:00.000Z' };
+
+  it('N8: refuses to deploy a release that is not in the registry (publishing may have failed)', () => {
+    expect(() => withRelease(listed(), release, vi.fn(), true)).toThrow(
+      '1.2.0 is not in the npm registry; refusing to deploy a version that was never published',
+    );
+  });
+
+  it('N9: uses the registry entry when the release is there, so a failed deploy can be re-run', () => {
+    const inRegistry = { version: '1.2.0', date: '2026-12-22T09:59:00.000Z', deprecated: false };
+    const all = withRelease([...listed(), inRegistry], release, vi.fn(), true);
+    expect(all.filter((p) => p.version === '1.2.0')).toEqual([inRegistry]);
+  });
+});
+
 describe('cssSource', () => {
   const release = { version: '1.2.0', css: '/* local build */' };
 

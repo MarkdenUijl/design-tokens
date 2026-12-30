@@ -65,3 +65,18 @@ export function releasedVersion(tags: string[]): string | undefined {
   }
   return undefined;
 }
+
+/** The release of the current commit, and whether this workflow run created it. */
+export interface RunRelease {
+  version: string;
+  /** False when the tag already existed before this run: a re-run after a failure. */
+  newInThisRun: boolean;
+}
+
+/**
+ * Compares the tags on the current commit before and after semantic-release.
+ * A tag that only appears afterwards was created, and published, in this run.
+ */
+export function releaseInRun(_tagsBefore: string[], _tagsAfter: string[]): RunRelease | undefined {
+  throw new Error('Not implemented yet');
+}

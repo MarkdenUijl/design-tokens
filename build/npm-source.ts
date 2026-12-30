@@ -30,12 +30,14 @@ export function parsePackument(packument: Packument): PublishedVersion[] {
 
 /**
  * Adds the release that is being deployed, which the registry may not list yet
- * right after publishing.
+ * right after publishing. On a re-run (requirePublished) the release must
+ * already be in the registry: its tag may exist while publishing failed.
  */
 export function withRelease(
   versions: PublishedVersion[],
   release: Pick<CurrentRelease, 'version' | 'date'>,
   log: (message: string) => void = console.log,
+  _requirePublished = false,
 ): PublishedVersion[] {
   if (versions.some((p) => p.version === release.version)) {
     // Normal when the registry is quick, and when a failed deploy is re-run.

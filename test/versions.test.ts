@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { currentMajor, latestPerMajor, majorPath, releasedVersion, type PublishedVersion } from '../build/versions.ts';
+import { currentMajor, latestPerMajor, majorPath, releaseInRun, releasedVersion, type PublishedVersion } from '../build/versions.ts';
 
 // Helper: published versions as npm reports them (version, publish date, deprecated or not).
 const v = (version: string, deprecated = false): PublishedVersion => ({
@@ -70,5 +70,15 @@ describe('releasedVersion', () => {
 
   it('T4: ignores pre-release tags; main only makes stable releases', () => {
     expect(releasedVersion(['v1.2.0-beta.1'])).toBeUndefined();
+  });
+});
+
+describe('releaseInRun', () => {
+  it('T5: a tag that appears during this run is a new release', () => {
+    expect(releaseInRun([], ['v1.2.0'])).toEqual({ version: '1.2.0', newInThisRun: true });
+  });
+
+  it('T6: a tag that was already there is a re-run of an earlier release', () => {
+    expect(releaseInRun(['v1.2.0'], ['v1.2.0'])).toEqual({ version: '1.2.0', newInThisRun: false });
   });
 });
