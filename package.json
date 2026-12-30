@@ -77,5 +77,10 @@
       "@semantic-release/npm",
       "@semantic-release/github"
     ]
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261208.1": true,
+    "fsevents": false
   }
 }
