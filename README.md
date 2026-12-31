@@ -54,7 +54,32 @@ The package follows semantic versioning, and each major version has its own host
 | A token is added | Minor |
 | A token is renamed or removed | Major, served under a new path |
 
-Releases are automated: merging a pull request into `main` publishes to npm and deploys the hosted files. See [ADR 0001](docs/adr/0001-release-and-deployment-automation.md).
+Breaking changes are marked with `!` in the pull request title (`feat!: rename accent token`).
+
+### Which version a path serves
+
+Each `/vN/tokens.css` serves the latest stable version of that major that is not deprecated. Pre-releases and versions below 1.0.0 are never served.
+
+Deprecating a version on npm is the emergency brake: after the next deploy, its path falls back to the previous good version of the same major. If every version of a major is deprecated, that major's path is removed and returns 404. It never falls back to another major, because that would silently hand a breaking change to its users.
+
+| Path | Cached for |
+|---|---|
+| Current major | 5 minutes |
+| Older majors | 1 day (not `immutable`: the emergency brake can still change them) |
+| Preview page | 5 minutes |
+
+Every `tokens.css` is served with `Access-Control-Allow-Origin: *`, so other sites can also read it with JavaScript or load it with `crossorigin` (for example with Subresource Integrity).
+
+## Releases
+
+Releases are automated ([ADR 0001](docs/adr/0001-release-and-deployment-automation.md)). Pull requests are squash-merged with the pull request title as the commit message. After every merge into `main`, `.github/workflows/release.yml`:
+
+1. runs [semantic-release](https://semantic-release.gitbook.io/), which reads the title, decides the next version, tags it, writes the GitHub release and publishes to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers) (no npm token, with provenance);
+2. only when a version was released: assembles the site (the new version from the build of the same commit, older majors from their published npm packages) and deploys it to `tokens.oohoo.dev`.
+
+`build:`, `ci:`, `docs:`, `test:` and `chore:` titles do not release anything.
+
+If the deploy fails after npm has published, re-run the failed workflow: it recognises the release from its tag and deploys it again. On a re-run the version must already be on npm; if publishing itself failed, the deploy stops instead of serving a version that was never published.
 
 ## Development
 
@@ -79,7 +104,11 @@ npm run typecheck
 - `test/format.test.ts` checks the rules of the CSS and JS output with small, fixed example tokens, so these tests do not change when token values change.
 - `test/output.test.ts` checks the real build: no primitives in the output, the `--oo-` prefix, identical colour names in both themes, the shape of the JS module, and CSS and JS agreeing on every value. It also compares `tokens.css` and `index.d.ts` with stored snapshots in `test/__snapshots__/`.
 
-- `a11y/preview.a11y.ts` runs in a real browser (Playwright) against the built preview page: an axe scan for WCAG 2.2 A and AA in the light theme, the dark theme, a manually chosen dark theme and at phone width (every violation fails), plus keyboard tests for Tab order, visible focus, the theme choice (arrow keys and Space) and Enter and Space on the examples. Run them with `npm run test:a11y`; the first time, install the browser with `npx playwright install chromium`.
+- `test/versions.test.ts`, `test/site.test.ts` and `test/npm-source.test.ts` check which versions the site serves, the cache headers, reading the npm registry and recognising a release from its git tag.
+- `test/release-config.test.ts` runs the semantic-release commit analyzer with this repository's configuration on example pull request titles, so the version rules above are tested.
+- `test/package.test.ts` checks that the npm package contains exactly the public files, and is built before every publish.
+
+- `a11y/preview.a11y.ts` runs in a real browser (Playwright) against the built preview page: an axe scan for WCAG 2.2 A and AA in the light theme, the dark theme, a manually chosen dark theme and at phone width (every violation fails), plus keyboard tests for Tab order, visible focus, the theme choice (arrow keys and Space) and Enter and Space on the examples. `a11y/release.a11y.ts` does the same for the released page, using a site assembled from fake versions (`npm run build:fixture`). Run them with `npm run test:a11y`; the first time, install the browser with `npx playwright install chromium`.
 
 When a pull request changes token values or the output, the snapshot test fails and shows the difference. If the change is intended, run `npm run test:update-snapshots` and commit the updated snapshots, so the change is visible and reviewed in the pull request.
 
@@ -87,9 +116,11 @@ Pull request titles must be [conventional commits](https://www.conventionalcommi
 
 ## Security
 
-The published package has no runtime dependencies: it contains only generated CSS and a JavaScript module. CI runs `npm audit --omit=dev --audit-level=moderate` on every pull request, so a vulnerable runtime dependency would block the merge.
+**Published package.** The package has no runtime dependencies: it contains only generated CSS and a JavaScript module. CI runs `npm audit --omit=dev --audit-level=moderate` on every pull request, so a vulnerable runtime dependency would block the merge. Releases are published from GitHub Actions with trusted publishing and provenance, and `npm audit signatures` checks the signatures of the installed dependencies before every release.
 
-`npm audit` without `--omit=dev` currently reports moderate findings in `glob`, which Style Dictionary bundles. They affect the build tooling only, run on our own fixed file patterns, and never reach the published package. They are accepted on purpose; do not run `npm audit fix --force`, which downgrades Style Dictionary. The finding is revisited when Style Dictionary ships a fixed version.
+**Build tooling.** `npm audit` without `--omit=dev` reports findings in the npm CLI that semantic-release uses to publish (`tar`, `minimatch`, `promzard` and other packages that npm ships with itself). They cannot be updated from this repository and are fixed when npm releases an update. They run only in CI, on this repository's own files; the affected functions (unpacking untrusted archives, `npm init` prompts) are not used. Do not run `npm audit fix --force`: it would downgrade semantic-release by several majors.
+
+**Install scripts.** Only dependencies listed in `allowScripts` in `package.json` may run install scripts: `esbuild` (used by Vitest) and `workerd` (used by Wrangler). Review any new entry before approving it with `npm install-scripts approve <package>`.
 
 ## AI assistance
 

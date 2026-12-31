@@ -35,9 +35,12 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Cloudflare also adds this header to workers.dev Preview URLs; keeping it
+      # here does not depend on that. Appended (>>), so a _headers file that
+      # the build may write is kept.
       - name: Keep previews out of search engines
         run: |
-          printf '/*\n  X-Robots-Tag: noindex\n' > dist/site/_headers
+          printf '/*\n  X-Robots-Tag: noindex\n' >> dist/site/_headers
 
       - name: Create or update the Preview
         id: preview

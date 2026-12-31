@@ -29,10 +29,11 @@ Releases are fully automated after a merge to `main` (ADR 0001).
 
 - Do not commit, push, create branches or open pull requests. The maintainer does this himself with GitHub Desktop. Suggest a commit message or pull request title instead.
 - Do not rename or remove tokens, change contrast requirements or change the token structure without explicit instruction. These are design decisions.
-- Contrast calculation and the version-to-path logic are written test-first: the maintainer specifies the expected outcomes; an assistant may help implement them, but must not change the expected values to make tests pass.
-- Do not add dependencies without saying why.
+- Contrast calculation, the version-to-path logic, the npm source and the release configuration are written test-first: the maintainer specifies the expected outcomes; an assistant may help implement them, but must not change the expected values to make tests pass.
+- Do not add dependencies without saying why, and do not approve install scripts (`allowScripts`) without review.
+- Do not rename `.github/workflows/release.yml`: npm's trusted publisher is tied to that file name.
 - Do not edit accepted ADRs. A changed decision becomes a new ADR that supersedes the old one.
 
 ## Quality checks
 
-Every pull request must pass: build, DTCG validation, WCAG AA contrast check for the configured colour pairs in both themes, unit tests with the output snapshot, accessibility tests (axe for WCAG 2.2 A and AA, and keyboard operation) and the pull request title check. Do not weaken or skip an accessibility rule to make a test pass; fix the page instead.
+Every pull request must pass: build, DTCG validation, WCAG AA contrast check for the configured colour pairs in both themes, unit tests with the output snapshot, the release configuration and package contents, accessibility tests (axe for WCAG 2.2 A and AA, and keyboard operation, also on the released page), the audit of runtime dependencies, the workflow lint and the pull request title check. Do not weaken or skip an accessibility rule to make a test pass; fix the page instead.

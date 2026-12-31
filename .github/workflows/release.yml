@@ -1,0 +1,86 @@
+name: Release
+
+# After every merge to main (ADR 0001): semantic-release decides from the
+# squashed PR title whether there is a new version. If so, it tags it, writes
+# the GitHub release and publishes to npm with trusted publishing (no npm
+# token). Only then is the site assembled and deployed to tokens.oohoo.dev.
+#
+# npm's trusted publisher for this package points at this file (release.yml);
+# renaming it breaks publishing.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Two merges in quick succession release one after the other, never at once.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release and deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # tags and GitHub releases
+      issues: write # comments on released issues
+      pull-requests: write # comments on released pull requests
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # semantic-release reads all tags and commits
+
+      # No registry-url here: it writes an .npmrc that conflicts with
+      # semantic-release's npm authentication.
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify dependency signatures and provenance
+        run: npm audit signatures
+
+      # semantic-release pushes the tag before it publishes to npm. If a run is
+      # re-run after a failure, the tag is already there; comparing the tags
+      # before and after tells a new release from a re-run.
+      - name: Tags before the release
+        id: before
+        run: echo "tags=$(git tag --points-at HEAD | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: Release (version, tag, GitHub release, npm)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npx semantic-release
+
+      - name: Find the released version
+        id: released
+        env:
+          TAGS_BEFORE: ${{ steps.before.outputs.tags }}
+        run: node scripts/released-version.ts
+
+      - name: Assemble the site
+        if: steps.released.outputs.version != ''
+        env:
+          VERSION: ${{ steps.released.outputs.version }}
+          NEW_IN_THIS_RUN: ${{ steps.released.outputs.new_in_this_run }}
+        run: |
+          npm run build
+          if [ "$NEW_IN_THIS_RUN" = "true" ]; then
+            node scripts/assemble-site.ts "$VERSION"
+          else
+            node scripts/assemble-site.ts "$VERSION" --require-published
+          fi
+
+      - name: Deploy to tokens.oohoo.dev
+        if: steps.released.outputs.version != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VERSION: ${{ steps.released.outputs.version }}
+        run: npx wrangler deploy --message "Release $VERSION"

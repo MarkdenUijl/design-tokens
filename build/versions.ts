@@ -52,3 +52,33 @@ export function currentMajor(latest: Map<number, PublishedVersion>): number {
   if (latest.size === 0) throw new Error('No stable version published yet.');
   return Math.max(...latest.keys());
 }
+
+/**
+ * The version released by the current commit, read from the git tags that
+ * point at it (semantic-release tags a release as v<version>). Undefined when
+ * the commit is not a release, so nothing is deployed.
+ */
+export function releasedVersion(tags: string[]): string | undefined {
+  for (const tag of tags) {
+    const version = tag.trim().replace(/^v/, '');
+    if (tag.trim().startsWith('v') && parts(version)) return version;
+  }
+  return undefined;
+}
+
+/** The release of the current commit, and whether this workflow run created it. */
+export interface RunRelease {
+  version: string;
+  /** False when the tag already existed before this run: a re-run after a failure. */
+  newInThisRun: boolean;
+}
+
+/**
+ * Compares the tags on the current commit before and after semantic-release.
+ * A tag that only appears afterwards was created, and published, in this run.
+ */
+export function releaseInRun(tagsBefore: string[], tagsAfter: string[]): RunRelease | undefined {
+  const version = releasedVersion(tagsAfter);
+  if (!version) return undefined;
+  return { version, newInThisRun: !tagsBefore.map((tag) => tag.trim()).includes(`v${version}`) };
+}
