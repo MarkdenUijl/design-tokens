@@ -65,8 +65,22 @@ describe('real token output', () => {
     }
   });
 
-  it('O7: exposes exactly font, space, radius, glow, light and dark at the top of the JS module', () => {
-    expect(Object.keys(data).sort()).toEqual(['dark', 'font', 'glow', 'light', 'radius', 'space']);
+  it('O7: exposes exactly font, space, radius, glow, shape, light and dark at the top of the JS module', () => {
+    expect(Object.keys(data).sort()).toEqual(['dark', 'font', 'glow', 'light', 'radius', 'shape', 'space']);
+  });
+
+  it('F1: starts each font family with Red Hat and ends it with a generic fallback', () => {
+    const family = (path: string) => String(byTheme.light.find((t) => t.path === path)?.value ?? '');
+    expect(family('font.family.sans')).toMatch(/^['"]?Red Hat Text['"]?,.*, sans-serif$/);
+    expect(family('font.family.display')).toMatch(/^['"]?Red Hat Display['"]?,.*, sans-serif$/);
+    expect(family('font.family.mono')).toMatch(/^['"]?Red Hat Mono['"]?,.*, monospace$/);
+  });
+
+  it('G3: orders the cut sizes small to large and gives the accent edge a width', () => {
+    const px = (path: string) => parseFloat(String(byTheme.light.find((t) => t.path === path)?.value ?? 'NaN'));
+    expect(px('shape.cut.sm')).toBeLessThan(px('shape.cut.md'));
+    expect(px('shape.cut.md')).toBeLessThan(px('shape.cut.lg'));
+    expect(px('shape.edge.width')).toBeGreaterThan(0);
   });
 
   it('G1: makes the hover glow clearly stronger than the resting glow, in both themes', () => {

@@ -2,28 +2,104 @@
   "font": {
     "family": {
       "$type": "fontFamily",
-      "sans": { "$value": ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"] },
-      "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "monospace"] }
+      "sans": {
+        "$value": [
+          "Red Hat Text",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif"
+        ],
+        "$description": "Body text."
+      },
+      "display": {
+        "$value": [
+          "Red Hat Display",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif"
+        ],
+        "$description": "Headings and large text."
+      },
+      "mono": {
+        "$value": [
+          "Red Hat Mono",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Consolas",
+          "Liberation Mono",
+          "monospace"
+        ],
+        "$description": "Code, labels, data and timestamps."
+      }
     },
     "size": {
       "$type": "dimension",
-      "xs": { "$value": { "value": 0.75, "unit": "rem" } },
-      "sm": { "$value": { "value": 0.875, "unit": "rem" } },
-      "md": { "$value": { "value": 1, "unit": "rem" } },
-      "lg": { "$value": { "value": 1.25, "unit": "rem" } },
-      "xl": { "$value": { "value": 1.5, "unit": "rem" } },
-      "2xl": { "$value": { "value": 2, "unit": "rem" } }
+      "xs": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        }
+      },
+      "2xl": {
+        "$value": {
+          "value": 2,
+          "unit": "rem"
+        }
+      }
     },
     "line-height": {
       "$type": "number",
-      "tight": { "$value": 1.25 },
-      "normal": { "$value": 1.5 }
+      "tight": {
+        "$value": 1.25
+      },
+      "normal": {
+        "$value": 1.5
+      }
     },
     "weight": {
       "$type": "fontWeight",
-      "regular": { "$value": 400 },
-      "medium": { "$value": 500 },
-      "bold": { "$value": 700 }
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "bold": {
+        "$value": 700
+      }
     }
   }
 }

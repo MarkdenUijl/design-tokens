@@ -9,7 +9,7 @@ import { expectNoViolations, focusIsVisible, tab } from './helpers.ts';
 // origin: Playwright answers every request from dist/fixture-site/ on disk.
 const SITE = new URL('../dist/fixture-site/', import.meta.url);
 const ORIGIN = 'https://tokens.test';
-const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2' };
 
 async function openReleasePage(page: Page): Promise<void> {
   await page.route(`${ORIGIN}/**`, async (route) => {
@@ -56,4 +56,17 @@ test.describe('released page', () => {
     }
     expect(reached).toEqual(['a:Release notes for 2.0.0', 'a:/v2/tokens.css', 'a:/v1/tokens.css']);
   });
+
+  test('A8d: loads the Red Hat fonts from the fonts folder of the current major', async ({ page }) => {
+    const fontRequests: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().endsWith('.woff2')) fontRequests.push(new URL(request.url()).pathname);
+    });
+    await openReleasePage(page);
+    const loaded = await page.evaluate(async () => (await document.fonts.load('16px "Red Hat Text"')).length);
+    expect(loaded).toBeGreaterThan(0);
+    expect(fontRequests.length).toBeGreaterThan(0);
+    for (const path of fontRequests) expect(path).toMatch(/^\/v2\/fonts\//);
+  });
 });
+

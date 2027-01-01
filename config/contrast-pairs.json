@@ -19,5 +19,5 @@
     { "foreground": "color.focus.ring", "background": "color.bg.default", "minimum": 3 },
     { "foreground": "color.focus.ring", "background": "color.bg.surface", "minimum": 3 }
   ],
-  "decorative": ["color.border.subtle", "color.glow.rest", "color.glow.hover"]
+  "decorative": ["color.border.subtle", "color.glow.rest", "color.glow.hover", "color.glow.focus"]
 }

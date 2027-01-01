@@ -2,8 +2,9 @@
 export declare const tokens: {
   readonly "font": {
     readonly "family": {
-      readonly "sans": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
-      readonly "mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
+      readonly "sans": "'Red Hat Text', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+      readonly "display": "'Red Hat Display', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+      readonly "mono": "'Red Hat Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
     };
     readonly "size": {
       readonly "xs": "0.75rem";
@@ -44,6 +45,16 @@ export declare const tokens: {
       readonly "hover": "28px";
     };
   };
+  readonly "shape": {
+    readonly "cut": {
+      readonly "sm": "10px";
+      readonly "md": "14px";
+      readonly "lg": "22px";
+    };
+    readonly "edge": {
+      readonly "width": "5px";
+    };
+  };
   readonly "light": {
     readonly "color": {
       readonly "bg": {
@@ -73,6 +84,7 @@ export declare const tokens: {
       readonly "glow": {
         readonly "rest": "rgba(74, 127, 230, 0.35)";
         readonly "hover": "rgba(74, 127, 230, 0.6)";
+        readonly "focus": "rgba(174, 132, 17, 0.45)";
       };
       readonly "focus": {
         readonly "ring": "#ae8411";
@@ -108,6 +120,7 @@ export declare const tokens: {
       readonly "glow": {
         readonly "rest": "rgba(242, 183, 74, 0.5)";
         readonly "hover": "rgba(242, 183, 74, 0.85)";
+        readonly "focus": "rgba(90, 166, 242, 0.6)";
       };
       readonly "focus": {
         readonly "ring": "#5aa6f2";

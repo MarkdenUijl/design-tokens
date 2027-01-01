@@ -39,6 +39,9 @@
         },
         "amber-glow-strong": {
           "$value": "#f2b74ad9"
+        },
+        "blue-glow": {
+          "$value": "#5aa6f299"
         }
       },
       "horizon": {
@@ -83,6 +86,9 @@
         },
         "blue-glow-strong": {
           "$value": "#4a7fe699"
+        },
+        "gold-glow": {
+          "$value": "#ae841173"
         }
       }
     }

@@ -44,6 +44,16 @@ The light theme is the default. The dark theme applies when the system prefers d
 
 All custom properties use the prefix `--oo-`.
 
+### Fonts
+
+`tokens.css` declares Red Hat Display (headings), Red Hat Text (body) and Red Hat Mono (code, labels and data) with `@font-face`; `--oo-font-family-display`, `--oo-font-family-sans` and `--oo-font-family-mono` use them, with system fonts as fallback. The variable font files sit next to `tokens.css` in `fonts/`, on `tokens.oohoo.dev/vN/fonts/` and in the npm package (`dist/fonts/`); a browser only downloads the ones a page uses. When you import the CSS from npm, your bundler must copy the font files (Vite and Astro do this automatically).
+
+The fonts are licensed under the SIL Open Font License 1.1 with the Reserved Font Name "Red Hat" (`fonts/OFL.txt`). They are the unmodified Google Fonts builds from the `@fontsource-variable` packages: do not subset or edit them, because a modified font may not keep its name.
+
+### Shape
+
+`--oo-shape-cut-sm`, `-md` and `-lg` (10, 14 and 22 px) are the size of the cut-off top-left and bottom-right corners of tiles and buttons, and `--oo-shape-edge-width` (5 px) is the width of the accent edge on the left. `clip-path` also clips a focus outline and a `box-shadow`, so on a cut-off element put the focus outline on a wrapping element and draw its glow with `filter: drop-shadow(...)`.
+
 ### Colour roles
 
 | Token | Use it for |
@@ -58,6 +68,7 @@ All custom properties use the prefix `--oo-`.
 | `color.border.default` | Borders of interactive components such as inputs |
 | `color.border.subtle` | Decorative lines only, such as card outlines and dividers |
 | `color.focus.ring` | Keyboard focus indicators |
+| `color.glow.focus` | A glow around the focus ring, added to it and never instead of it |
 
 Every role except the decorative `color.border.subtle` and the glow colours is checked against WCAG 2.2 AA in both themes (4.5:1 for text, 3:1 for borders, edges and focus), and a test fails if a new colour token has no contrast check. Set `accent-color: var(--oo-color-accent-default)` on inputs so that native controls such as radio buttons follow the accent instead of the browser's own colour.
 

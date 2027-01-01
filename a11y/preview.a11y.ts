@@ -134,3 +134,26 @@ test.describe('colour roles', () => {
     });
   }
 });
+
+test.describe('fonts and focus', () => {
+  test('A12: the preview page loads Red Hat Display, Text and Mono', async ({ page }) => {
+    await page.goto(PAGE);
+    const loaded = await page.evaluate(async () => {
+      const families = ['Red Hat Display', 'Red Hat Text', 'Red Hat Mono'];
+      return Promise.all(families.map(async (family) => (await document.fonts.load(`16px "${family}"`)).length));
+    });
+    expect(loaded.every((count) => count > 0), `faces loaded per family: ${loaded.join(', ')}`).toBe(true);
+  });
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`A13: focus shows the focus ring and the focus glow (${theme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(PAGE);
+      const glow = (await builtTokens())[theme].color.glow?.focus;
+      expect(glow, 'the build defines color.glow.focus').toBeDefined();
+      await page.getByLabel('Input field').focus();
+      expect(await focusIsVisible(page)).toBe(true);
+      await expect(page.getByLabel('Input field')).toHaveCSS('box-shadow', new RegExp(glow!.replace(/[()]/g, '\\$&')));
+    });
+  }
+});

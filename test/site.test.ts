@@ -42,6 +42,13 @@ describe('headersFor', () => {
     }
   });
 
+  it('H4: gives the fonts of every major the same cache lifetime and CORS as its tokens.css', () => {
+    expect(rules.get('/v3/fonts/*')).toEqual(['Cache-Control: public, max-age=300', 'Access-Control-Allow-Origin: *']);
+    for (const path of ['/v1/fonts/*', '/v2/fonts/*']) {
+      expect(rules.get(path)).toEqual(['Cache-Control: public, max-age=86400', 'Access-Control-Allow-Origin: *']);
+    }
+  });
+
   it('H3: caches the preview page for 5 minutes', () => {
     for (const path of ['/', '/index.html']) {
       expect(rules.get(path)).toContain('Cache-Control: public, max-age=300');
@@ -84,6 +91,17 @@ describe('planSite', () => {
         { path: '/v1/tokens.css', version: '1.1.0', current: false },
       ],
     });
+  });
+
+  it('S3: puts the font files of each major under its path; a major without fonts gets none', async () => {
+    const font = new Uint8Array([119, 79, 70, 50]);
+    const fetchFonts = vi.fn(async (version: string): Promise<Record<string, Uint8Array>> =>
+      version === '2.0.0' ? { 'red-hat-text-latin-wght-normal.woff2': font } : {},
+    );
+    const plan = await planSite(versions, fetchCss, fetchFonts);
+    expect(plan.files['v2/fonts/red-hat-text-latin-wght-normal.woff2']).toBe(font);
+    expect(Object.keys(plan.files).filter((name) => name.startsWith('v1/fonts/'))).toEqual([]);
+    expect(fetchFonts.mock.calls.map(([version]) => version).sort()).toEqual(['1.1.0', '2.0.0']);
   });
 
   it('V5: refuses to plan a site without any stable version', async () => {

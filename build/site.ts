@@ -26,8 +26,8 @@ export interface ReleaseInfo {
 }
 
 export interface SitePlan {
-  /** Files to write, relative to the site directory. */
-  files: Record<string, string>;
+  /** Files to write, relative to the site directory: text, or bytes for fonts. */
+  files: Record<string, string | Uint8Array>;
   release: ReleaseInfo;
 }
 
@@ -37,7 +37,10 @@ export function headersFor(majors: number[], current: number): string {
     .sort((a, b) => b - a)
     .map((major) => {
       const maxAge = major === current ? CURRENT_MAJOR_MAX_AGE : OLDER_MAJOR_MAX_AGE;
-      return `/v${major}/tokens.css\n  Cache-Control: public, max-age=${maxAge}\n  Access-Control-Allow-Origin: *`;
+      // Fonts follow the rules of their tokens.css; browsers need CORS to use fonts from another site.
+      return [`/v${major}/tokens.css`, `/v${major}/fonts/*`]
+        .map((path) => `${path}\n  Cache-Control: public, max-age=${maxAge}\n  Access-Control-Allow-Origin: *`)
+        .join('\n');
     });
   for (const page of ['/', '/index.html']) {
     rules.push(`${page}\n  Cache-Control: public, max-age=${PAGE_MAX_AGE}`);
@@ -47,11 +50,13 @@ export function headersFor(majors: number[], current: number): string {
 
 /**
  * Decides what the hosted site contains. fetchCss downloads the tokens.css of
- * one published version; it is passed in so that tests can use fixed data.
+ * one published version and fetchFonts its font files (none before 2.1);
+ * both are passed in so that tests can use fixed data.
  */
 export async function planSite(
   versions: PublishedVersion[],
   fetchCss: (version: string) => Promise<string>,
+  fetchFonts: (version: string) => Promise<Record<string, Uint8Array>> = async () => ({}),
 ): Promise<SitePlan> {
   const latest = latestPerMajor(versions);
   if (latest.size === 0) {
@@ -60,9 +65,11 @@ export async function planSite(
   const current = currentMajor(latest);
   const majors = [...latest.keys()].sort((a, b) => b - a);
 
-  const files: Record<string, string> = {};
+  const files: Record<string, string | Uint8Array> = {};
   for (const major of majors) {
-    files[`v${major}/tokens.css`] = await fetchCss(latest.get(major)!.version);
+    const version = latest.get(major)!.version;
+    files[`v${major}/tokens.css`] = await fetchCss(version);
+    for (const [name, bytes] of Object.entries(await fetchFonts(version))) files[`v${major}/fonts/${name}`] = bytes;
   }
   files['_headers'] = headersFor(majors, current);
 

@@ -2,8 +2,9 @@
 
 :root {
   color-scheme: light;
-  --oo-font-family-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --oo-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --oo-font-family-sans: 'Red Hat Text', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --oo-font-family-display: 'Red Hat Display', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --oo-font-family-mono: 'Red Hat Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   --oo-font-size-xs: 0.75rem;
   --oo-font-size-sm: 0.875rem;
   --oo-font-size-md: 1rem;
@@ -28,6 +29,10 @@
   --oo-radius-full: 9999px;
   --oo-glow-blur-rest: 16px;
   --oo-glow-blur-hover: 28px;
+  --oo-shape-cut-sm: 10px;
+  --oo-shape-cut-md: 14px;
+  --oo-shape-cut-lg: 22px;
+  --oo-shape-edge-width: 5px;
   --oo-color-bg-default: #f2f4f8;
   --oo-color-bg-surface: #ffffff;
   --oo-color-text-default: #101623;
@@ -42,6 +47,7 @@
   --oo-color-edge-default: #4a7fe6;
   --oo-color-glow-rest: rgba(74, 127, 230, 0.35);
   --oo-color-glow-hover: rgba(74, 127, 230, 0.6);
+  --oo-color-glow-focus: rgba(174, 132, 17, 0.45);
   --oo-color-focus-ring: #ae8411;
 }
 
@@ -62,6 +68,7 @@
     --oo-color-edge-default: #f2b74a;
     --oo-color-glow-rest: rgba(242, 183, 74, 0.5);
     --oo-color-glow-hover: rgba(242, 183, 74, 0.85);
+    --oo-color-glow-focus: rgba(90, 166, 242, 0.6);
     --oo-color-focus-ring: #5aa6f2;
   }
 }
@@ -82,5 +89,6 @@
   --oo-color-edge-default: #f2b74a;
   --oo-color-glow-rest: rgba(242, 183, 74, 0.5);
   --oo-color-glow-hover: rgba(242, 183, 74, 0.85);
+  --oo-color-glow-focus: rgba(90, 166, 242, 0.6);
   --oo-color-focus-ring: #5aa6f2;
 }

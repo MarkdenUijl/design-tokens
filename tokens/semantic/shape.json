@@ -1,0 +1,14 @@
+{
+  "shape": {
+    "$type": "dimension",
+    "cut": {
+      "$description": "Size of the cut-off corners (top left and bottom right) of tiles and buttons, for clip-path.",
+      "sm": { "$value": { "value": 10, "unit": "px" } },
+      "md": { "$value": { "value": 14, "unit": "px" } },
+      "lg": { "$value": { "value": 22, "unit": "px" } }
+    },
+    "edge": {
+      "width": { "$value": { "value": 5, "unit": "px" }, "$description": "Width of the accent edge on the left of a tile." }
+    }
+  }
+}
