@@ -100,6 +100,31 @@ test.describe('colour roles', () => {
       await expect(page.getByRole('radio', { name: 'System', exact: true })).toHaveCSS('accent-color', expected);
     });
 
+    test(`A11: hovering the primary button strengthens the glow and keeps its colour (${theme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(PAGE);
+      const button = page.getByRole('button', { name: 'Primary action' });
+      const look = () =>
+        button.evaluate((el) => {
+          const style = getComputedStyle(el);
+          return { background: style.backgroundColor, shadow: style.boxShadow };
+        });
+      // A box-shadow reads as "<colour> <x> <y> <blur> <spread>"; the glow has a blur and an opacity.
+      const glow = (shadow: string) => {
+        const alpha = /rgba\([^)]*,\s*([\d.]+)\)/.exec(shadow);
+        const lengths = [...shadow.matchAll(/(-?[\d.]+)px/g)].map((m) => parseFloat(m[1]!));
+        return { alpha: alpha ? parseFloat(alpha[1]!) : shadow === 'none' ? 0 : 1, blur: lengths[2] ?? 0 };
+      };
+      const rest = await look();
+      expect(glow(rest.shadow).blur, 'the primary button glows at rest').toBeGreaterThan(0);
+      await button.hover();
+      await expect.poll(async () => (await look()).shadow).not.toBe(rest.shadow);
+      const hover = await look();
+      expect(hover.background).toBe(rest.background);
+      expect(glow(hover.shadow).blur).toBeGreaterThan(glow(rest.shadow).blur);
+      expect(glow(hover.shadow).alpha).toBeGreaterThan(glow(rest.shadow).alpha);
+    });
+
     test(`A10: links use the link colour, not the button accent (${theme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme });
       await page.goto(PAGE);

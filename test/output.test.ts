@@ -16,6 +16,18 @@ beforeAll(async () => {
   data = toModuleData(byTheme) as Record<string, unknown>;
 });
 
+/** The opacity of a colour written as #rrggbbaa, #rrggbb or rgb()/rgba(). */
+function alphaOf(colour: string): number {
+  const hex = /^#([0-9a-f]{6})([0-9a-f]{2})?$/i.exec(colour);
+  if (hex) return hex[2] ? parseInt(hex[2], 16) / 255 : 1;
+  const rgba = /^rgba?\(([^)]+)\)$/i.exec(colour);
+  if (rgba) {
+    const parts = rgba[1]!.split(/[\s,/]+/).filter(Boolean);
+    return parts.length === 4 ? parseFloat(parts[3]!) : 1;
+  }
+  throw new Error(`Not a colour: ${colour}`);
+}
+
 /** Follows a dot path such as `color.bg.default` through the nested module data. */
 function lookup(root: unknown, path: string): unknown {
   return path.split('.').reduce<unknown>((node, key) => (node as Record<string, unknown>)?.[key], root);
@@ -53,8 +65,26 @@ describe('real token output', () => {
     }
   });
 
-  it('O7: exposes exactly font, space, radius, light and dark at the top of the JS module', () => {
-    expect(Object.keys(data).sort()).toEqual(['dark', 'font', 'light', 'radius', 'space']);
+  it('O7: exposes exactly font, space, radius, glow, light and dark at the top of the JS module', () => {
+    expect(Object.keys(data).sort()).toEqual(['dark', 'font', 'glow', 'light', 'radius', 'space']);
+  });
+
+  it('G1: makes the hover glow clearly stronger than the resting glow, in both themes', () => {
+    const value = (theme: Theme, path: string) => {
+      const token = byTheme[theme].find((t) => t.path === path);
+      expect(token, `${path} in ${theme}`).toBeDefined();
+      return String(token!.value);
+    };
+    for (const theme of THEMES) {
+      expect(alphaOf(value(theme, 'color.glow.hover'))).toBeGreaterThan(alphaOf(value(theme, 'color.glow.rest')));
+      expect(parseFloat(value(theme, 'glow.blur.hover'))).toBeGreaterThan(parseFloat(value(theme, 'glow.blur.rest')));
+    }
+  });
+
+  it('G2: has no separate hover colour for the accent; hover is shown with the glow', () => {
+    for (const theme of THEMES) {
+      expect(byTheme[theme].map((t) => t.path)).not.toContain('color.accent.hover');
+    }
   });
 
   it('O8: gives every token the same value in CSS and in the JS module', () => {
