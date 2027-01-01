@@ -64,8 +64,12 @@
       border-radius: var(--oo-radius-md);
       padding: var(--oo-space-2) var(--oo-space-4);
       cursor: pointer;
+      /* Elements that must stand out glow at rest; hover strengthens the glow instead of changing the colour. */
+      box-shadow: 0 0 var(--oo-glow-blur-rest) var(--oo-color-glow-rest);
+      transition: box-shadow 0.2s;
     }
-    .button:hover { background: var(--oo-color-accent-hover); }
+    .button:hover { box-shadow: 0 0 var(--oo-glow-blur-hover) var(--oo-color-glow-hover); }
+    @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
     label { display: block; font-weight: var(--oo-font-weight-medium); margin-bottom: var(--oo-space-1); }
     input[type="text"] {
       font: inherit;
