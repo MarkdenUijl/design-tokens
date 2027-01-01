@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { evaluateContrast, loadContrastPairs } from './contrast-pairs.ts';
+import { buildFonts } from './fonts.ts';
 import { toCss, toDts, toJs, toModuleData } from './format.ts';
 import { renderPreview } from './preview.ts';
 import type { ReleaseInfo } from './site.ts';
@@ -23,9 +24,13 @@ export interface BuildOptions {
 export async function buildAll(options: BuildOptions = {}): Promise<{ tokenCount: number }> {
   const byTheme = await loadAllThemes();
 
-  const css = toCss(byTheme, BANNER);
-  const data = toModuleData(byTheme);
   await mkdir(SITE, { recursive: true });
+  // The font files go next to both copies of tokens.css; the @font-face rules
+  // come right after the banner comment.
+  const fontFaces = await buildFonts([DIST, SITE]);
+  const [banner, ...rest] = toCss(byTheme, BANNER).split('\n');
+  const css = [banner, fontFaces, ...rest].join('\n');
+  const data = toModuleData(byTheme);
   await writeFile(new URL('tokens.css', DIST), css);
   await writeFile(new URL('index.js', DIST), toJs(data, BANNER));
   await writeFile(new URL('index.d.ts', DIST), toDts(data, BANNER));

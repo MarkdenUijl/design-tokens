@@ -69,6 +69,10 @@
       "hover": {
         "$value": "{primitive.color.neon.amber-glow-strong}",
         "$description": "Stronger glow colour on hover. Decorative."
+      },
+      "focus": {
+        "$value": "{primitive.color.neon.blue-glow}",
+        "$description": "Glow around the focus ring, added to it, never instead of it. Decorative."
       }
     },
     "focus": {

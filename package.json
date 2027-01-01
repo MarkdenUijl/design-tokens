@@ -31,7 +31,9 @@
   "files": [
     "dist/tokens.css",
     "dist/index.js",
-    "dist/index.d.ts"
+    "dist/index.d.ts",
+    "dist/fonts/*.woff2",
+    "dist/fonts/OFL.txt"
   ],
   "scripts": {
     "build": "node build/build.ts",
