@@ -52,17 +52,18 @@ All custom properties use the prefix `--oo-`.
 | `color.text.default`, `color.text.muted` | Body text and headings; secondary text |
 | `color.text.signal` | Small highlighted text: labels, status words, timestamps |
 | `color.link.default`, `color.link.hover` | Links in text |
-| `color.accent.default`, `color.accent.hover` | The fill of primary actions such as buttons, with `color.text.on-accent` on top. Never for text or links |
+| `color.accent.default` | The fill of primary actions such as buttons, with `color.text.on-accent` on top. Never for text or links |
+| `color.glow.rest`, `color.glow.hover` with `glow.blur.rest`, `glow.blur.hover` | A glow on elements that must stand out, and a stronger glow on hover: `box-shadow: 0 0 var(--oo-glow-blur-rest) var(--oo-color-glow-rest)`. Buttons keep their colour on hover |
 | `color.edge.default` | Accent edges, progress bars and markers |
 | `color.border.default` | Borders of interactive components such as inputs |
 | `color.border.subtle` | Decorative lines only, such as card outlines and dividers |
 | `color.focus.ring` | Keyboard focus indicators |
 
-Every role except `color.border.subtle` is checked against WCAG 2.2 AA in both themes (4.5:1 for text, 3:1 for borders, edges and focus), and a test fails if a new colour token has no contrast check. Set `accent-color: var(--oo-color-accent-default)` on inputs so that native controls such as radio buttons follow the accent instead of the browser's own colour.
+Every role except the decorative `color.border.subtle` and the glow colours is checked against WCAG 2.2 AA in both themes (4.5:1 for text, 3:1 for borders, edges and focus), and a test fails if a new colour token has no contrast check. Set `accent-color: var(--oo-color-accent-default)` on inputs so that native controls such as radio buttons follow the accent instead of the browser's own colour.
 
 ### Upgrading from 1.x
 
-Version 2 uses the Neon Terminal palette in the dark theme and the Horizon palette in the light theme, and splits the accent into roles. The accent is now only the fill of buttons: use `--oo-color-link-default` and `--oo-color-link-hover` for links, because the light accent does not have enough contrast as text. New: `--oo-color-text-signal`, `--oo-color-edge-default` and `--oo-color-border-subtle`. Version 1 stays available at `/v1/tokens.css`.
+Version 2 uses the Neon Terminal palette in the dark theme and the Horizon palette in the light theme, and splits the accent into roles. The accent is now only the fill of buttons: use `--oo-color-link-default` and `--oo-color-link-hover` for links, because the light accent does not have enough contrast as text. `--oo-color-accent-hover` is removed: hover is shown with a stronger glow (`--oo-color-glow-hover`, `--oo-glow-blur-hover`). New: `--oo-color-text-signal`, `--oo-color-edge-default`, `--oo-color-border-subtle`, the glow colours and the glow blur sizes. Version 1 stays available at `/v1/tokens.css`.
 
 ## Versioning
 
