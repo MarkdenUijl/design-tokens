@@ -2,7 +2,7 @@
 // the accessibility tests can check the released preview page (with its
 // Versions section) without publishing anything. Run after `npm run build`.
 import { readFile, rm } from 'node:fs/promises';
-import { assembleSite } from '../build/assemble.ts';
+import { assembleSite, readFonts } from '../build/assemble.ts';
 
 const ROOT = new URL('../', import.meta.url);
 const OUT = new URL('dist/fixture-site/', ROOT);
@@ -17,6 +17,7 @@ await assembleSite({
   ],
   release: { version: '2.0.0', date: '2026-12-22T10:00:00.000Z', css },
   fetchFromNpm: async (version) => `/* Fixture copy of ${version} */\n${css}`,
+  releaseFonts: await readFonts(new URL('dist/fonts/', ROOT)),
   outDir: OUT,
 });
 console.log('Built the fixture release site into dist/fixture-site/.');
