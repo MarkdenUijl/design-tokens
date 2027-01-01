@@ -26,8 +26,8 @@ export interface ReleaseInfo {
 }
 
 export interface SitePlan {
-  /** Files to write, relative to the site directory. */
-  files: Record<string, string>;
+  /** Files to write, relative to the site directory: text, or bytes for fonts. */
+  files: Record<string, string | Uint8Array>;
   release: ReleaseInfo;
 }
 
@@ -47,11 +47,13 @@ export function headersFor(majors: number[], current: number): string {
 
 /**
  * Decides what the hosted site contains. fetchCss downloads the tokens.css of
- * one published version; it is passed in so that tests can use fixed data.
+ * one published version and fetchFonts its font files (none before 2.1);
+ * both are passed in so that tests can use fixed data.
  */
 export async function planSite(
   versions: PublishedVersion[],
   fetchCss: (version: string) => Promise<string>,
+  _fetchFonts: (version: string) => Promise<Record<string, Uint8Array>> = async () => ({}),
 ): Promise<SitePlan> {
   const latest = latestPerMajor(versions);
   if (latest.size === 0) {
@@ -60,7 +62,7 @@ export async function planSite(
   const current = currentMajor(latest);
   const majors = [...latest.keys()].sort((a, b) => b - a);
 
-  const files: Record<string, string> = {};
+  const files: Record<string, string | Uint8Array> = {};
   for (const major of majors) {
     files[`v${major}/tokens.css`] = await fetchCss(latest.get(major)!.version);
   }

@@ -5,8 +5,14 @@ import { buildAll } from '../build/run.ts';
 
 const ROOT = new URL('../', import.meta.url);
 
+// The variable Red Hat fonts, upright only, in the subsets Google Fonts publishes
+// (Latin, Latin Extended and extra symbols), unmodified.
+const FONT_FILES = ['display', 'text', 'mono'].flatMap((family) =>
+  ['extra', 'latin', 'latin-ext'].map((subset) => `red-hat-${family}-${subset}-wght-normal.woff2`),
+);
+
 describe('npm package', () => {
-  it('P1: contains only the public files: the CSS, the JS module and its types', async () => {
+  it('P1: contains only the public files: the CSS, the JS module, its types, and the fonts with their licence', async () => {
     await buildAll();
     const output = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
       cwd: ROOT,
@@ -21,11 +27,13 @@ describe('npm package', () => {
     expect(pack!.files.map((f) => f.path).sort()).toEqual([
       'LICENSE',
       'README.md',
+      'dist/fonts/OFL.txt',
+      ...FONT_FILES.map((file) => `dist/fonts/${file}`),
       'dist/index.d.ts',
       'dist/index.js',
       'dist/tokens.css',
       'package.json',
-    ]);
+    ].sort());
   });
 
   it('P2: builds before every pack and publish, so dist/ is never missing or stale', () => {
