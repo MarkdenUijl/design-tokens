@@ -3,30 +3,87 @@
     "color": {
       "$type": "color",
       "$description": "Internal colour scales. Never referenced by consumers; only semantic tokens point here.",
-      "gray": {
-        "0": { "$value": "#ffffff" },
-        "50": { "$value": "#f7f7f8" },
-        "100": { "$value": "#eeeef0" },
-        "200": { "$value": "#dcdce0" },
-        "300": { "$value": "#c2c2c8" },
-        "400": { "$value": "#9a9aa3" },
-        "500": { "$value": "#75757e" },
-        "600": { "$value": "#5b5b63" },
-        "700": { "$value": "#45454c" },
-        "800": { "$value": "#2e2e33" },
-        "900": { "$value": "#1c1c20" },
-        "950": { "$value": "#121215" }
+      "neon": {
+        "black": {
+          "$value": "#07080c"
+        },
+        "graphite": {
+          "$value": "#1a1919"
+        },
+        "paper": {
+          "$value": "#f4f4f0"
+        },
+        "ash": {
+          "$value": "#a1a1a0"
+        },
+        "amber": {
+          "$value": "#f2b74a"
+        },
+        "amber-light": {
+          "$value": "#f5c670"
+        },
+        "amber-dim": {
+          "$value": "#80632c"
+        },
+        "amber-shadow": {
+          "$value": "#3b2f1a"
+        },
+        "blue": {
+          "$value": "#5aa6f2"
+        },
+        "ink": {
+          "$value": "#0a0a0a"
+        },
+        "amber-glow-soft": {
+          "$value": "#f2b74a80"
+        },
+        "amber-glow-strong": {
+          "$value": "#f2b74ad9"
+        }
       },
-      "blue": {
-        "100": { "$value": "#e0e7ff" },
-        "200": { "$value": "#c3d0ff" },
-        "300": { "$value": "#9db2ff" },
-        "400": { "$value": "#7590ff" },
-        "500": { "$value": "#4f6bed" },
-        "600": { "$value": "#3b54d1" },
-        "700": { "$value": "#2f43a8" },
-        "800": { "$value": "#263682" },
-        "900": { "$value": "#1e2a63" }
+      "horizon": {
+        "mist": {
+          "$value": "#f2f4f8"
+        },
+        "white": {
+          "$value": "#ffffff"
+        },
+        "navy": {
+          "$value": "#101623"
+        },
+        "slate": {
+          "$value": "#5f646e"
+        },
+        "blue": {
+          "$value": "#4a7fe6"
+        },
+        "blue-text": {
+          "$value": "#2b69e2"
+        },
+        "blue-deep": {
+          "$value": "#1b56c9"
+        },
+        "blue-dim": {
+          "$value": "#4d72ba"
+        },
+        "blue-haze": {
+          "$value": "#c8d7f3"
+        },
+        "ochre": {
+          "$value": "#89680d"
+        },
+        "gold": {
+          "$value": "#ae8411"
+        },
+        "ink": {
+          "$value": "#0a0a0a"
+        },
+        "blue-glow-soft": {
+          "$value": "#4a7fe659"
+        },
+        "blue-glow-strong": {
+          "$value": "#4a7fe699"
+        }
       }
     }
   }

@@ -38,49 +38,79 @@ export declare const tokens: {
     readonly "md": "0.5rem";
     readonly "full": "9999px";
   };
+  readonly "glow": {
+    readonly "blur": {
+      readonly "rest": "16px";
+      readonly "hover": "28px";
+    };
+  };
   readonly "light": {
     readonly "color": {
       readonly "bg": {
-        readonly "default": "#ffffff";
-        readonly "surface": "#f7f7f8";
+        readonly "default": "#f2f4f8";
+        readonly "surface": "#ffffff";
       };
       readonly "text": {
-        readonly "default": "#1c1c20";
-        readonly "muted": "#5b5b63";
-        readonly "on-accent": "#ffffff";
+        readonly "default": "#101623";
+        readonly "muted": "#5f646e";
+        readonly "on-accent": "#0a0a0a";
+        readonly "signal": "#89680d";
+      };
+      readonly "link": {
+        readonly "default": "#2b69e2";
+        readonly "hover": "#1b56c9";
       };
       readonly "border": {
-        readonly "default": "#75757e";
+        readonly "default": "#4d72ba";
+        readonly "subtle": "#c8d7f3";
       };
       readonly "accent": {
-        readonly "default": "#3b54d1";
-        readonly "hover": "#2f43a8";
+        readonly "default": "#4a7fe6";
+      };
+      readonly "edge": {
+        readonly "default": "#4a7fe6";
+      };
+      readonly "glow": {
+        readonly "rest": "rgba(74, 127, 230, 0.35)";
+        readonly "hover": "rgba(74, 127, 230, 0.6)";
       };
       readonly "focus": {
-        readonly "ring": "#3b54d1";
+        readonly "ring": "#ae8411";
       };
     };
   };
   readonly "dark": {
     readonly "color": {
       readonly "bg": {
-        readonly "default": "#121215";
-        readonly "surface": "#1c1c20";
+        readonly "default": "#07080c";
+        readonly "surface": "#1a1919";
       };
       readonly "text": {
-        readonly "default": "#f7f7f8";
-        readonly "muted": "#9a9aa3";
-        readonly "on-accent": "#121215";
+        readonly "default": "#f4f4f0";
+        readonly "muted": "#a1a1a0";
+        readonly "on-accent": "#0a0a0a";
+        readonly "signal": "#5aa6f2";
+      };
+      readonly "link": {
+        readonly "default": "#f2b74a";
+        readonly "hover": "#f5c670";
       };
       readonly "border": {
-        readonly "default": "#75757e";
+        readonly "default": "#80632c";
+        readonly "subtle": "#3b2f1a";
       };
       readonly "accent": {
-        readonly "default": "#7590ff";
-        readonly "hover": "#9db2ff";
+        readonly "default": "#f2b74a";
+      };
+      readonly "edge": {
+        readonly "default": "#f2b74a";
+      };
+      readonly "glow": {
+        readonly "rest": "rgba(242, 183, 74, 0.5)";
+        readonly "hover": "rgba(242, 183, 74, 0.85)";
       };
       readonly "focus": {
-        readonly "ring": "#9db2ff";
+        readonly "ring": "#5aa6f2";
       };
     };
   };

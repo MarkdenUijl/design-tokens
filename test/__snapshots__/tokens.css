@@ -26,41 +26,61 @@
   --oo-radius-sm: 0.25rem;
   --oo-radius-md: 0.5rem;
   --oo-radius-full: 9999px;
-  --oo-color-bg-default: #ffffff;
-  --oo-color-bg-surface: #f7f7f8;
-  --oo-color-text-default: #1c1c20;
-  --oo-color-text-muted: #5b5b63;
-  --oo-color-text-on-accent: #ffffff;
-  --oo-color-border-default: #75757e;
-  --oo-color-accent-default: #3b54d1;
-  --oo-color-accent-hover: #2f43a8;
-  --oo-color-focus-ring: #3b54d1;
+  --oo-glow-blur-rest: 16px;
+  --oo-glow-blur-hover: 28px;
+  --oo-color-bg-default: #f2f4f8;
+  --oo-color-bg-surface: #ffffff;
+  --oo-color-text-default: #101623;
+  --oo-color-text-muted: #5f646e;
+  --oo-color-text-on-accent: #0a0a0a;
+  --oo-color-text-signal: #89680d;
+  --oo-color-link-default: #2b69e2;
+  --oo-color-link-hover: #1b56c9;
+  --oo-color-border-default: #4d72ba;
+  --oo-color-border-subtle: #c8d7f3;
+  --oo-color-accent-default: #4a7fe6;
+  --oo-color-edge-default: #4a7fe6;
+  --oo-color-glow-rest: rgba(74, 127, 230, 0.35);
+  --oo-color-glow-hover: rgba(74, 127, 230, 0.6);
+  --oo-color-focus-ring: #ae8411;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --oo-color-bg-default: #121215;
-    --oo-color-bg-surface: #1c1c20;
-    --oo-color-text-default: #f7f7f8;
-    --oo-color-text-muted: #9a9aa3;
-    --oo-color-text-on-accent: #121215;
-    --oo-color-border-default: #75757e;
-    --oo-color-accent-default: #7590ff;
-    --oo-color-accent-hover: #9db2ff;
-    --oo-color-focus-ring: #9db2ff;
+    --oo-color-bg-default: #07080c;
+    --oo-color-bg-surface: #1a1919;
+    --oo-color-text-default: #f4f4f0;
+    --oo-color-text-muted: #a1a1a0;
+    --oo-color-text-on-accent: #0a0a0a;
+    --oo-color-text-signal: #5aa6f2;
+    --oo-color-link-default: #f2b74a;
+    --oo-color-link-hover: #f5c670;
+    --oo-color-border-default: #80632c;
+    --oo-color-border-subtle: #3b2f1a;
+    --oo-color-accent-default: #f2b74a;
+    --oo-color-edge-default: #f2b74a;
+    --oo-color-glow-rest: rgba(242, 183, 74, 0.5);
+    --oo-color-glow-hover: rgba(242, 183, 74, 0.85);
+    --oo-color-focus-ring: #5aa6f2;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --oo-color-bg-default: #121215;
-  --oo-color-bg-surface: #1c1c20;
-  --oo-color-text-default: #f7f7f8;
-  --oo-color-text-muted: #9a9aa3;
-  --oo-color-text-on-accent: #121215;
-  --oo-color-border-default: #75757e;
-  --oo-color-accent-default: #7590ff;
-  --oo-color-accent-hover: #9db2ff;
-  --oo-color-focus-ring: #9db2ff;
+  --oo-color-bg-default: #07080c;
+  --oo-color-bg-surface: #1a1919;
+  --oo-color-text-default: #f4f4f0;
+  --oo-color-text-muted: #a1a1a0;
+  --oo-color-text-on-accent: #0a0a0a;
+  --oo-color-text-signal: #5aa6f2;
+  --oo-color-link-default: #f2b74a;
+  --oo-color-link-hover: #f5c670;
+  --oo-color-border-default: #80632c;
+  --oo-color-border-subtle: #3b2f1a;
+  --oo-color-accent-default: #f2b74a;
+  --oo-color-edge-default: #f2b74a;
+  --oo-color-glow-rest: rgba(242, 183, 74, 0.5);
+  --oo-color-glow-hover: rgba(242, 183, 74, 0.85);
+  --oo-color-focus-ring: #5aa6f2;
 }

@@ -18,6 +18,7 @@ Releases are fully automated after a merge to `main` (ADR 0001).
 - **Two token layers.** Primitive tokens hold raw values and are internal; they are never published. Semantic tokens reference primitives and form the public API.
 - **Semantic names describe role or meaning, never colour or scale step.** `color.accent.default`, `color.text.muted` and `color.border.default` are fine; `color.blue-500` or `color.gray-100` as a semantic name is not. Primitives may use colour and step names.
 - **CSS custom properties use the prefix `--oo-`**, for example `--oo-color-accent-default`.
+- **Colour roles are fixed** (see the README): the accent is only for button fills, links use `color.link.*`. Every colour token needs a contrast pair in `config/contrast-pairs.json`, unless it is listed there as decorative; add to that list only with the maintainer's agreement.
 - **Themes:** light and dark. The default follows `prefers-color-scheme`; `data-theme="light"` or `data-theme="dark"` on `<html>` overrides it.
 - **Versioning follows semver** from 1.0.0: a changed value is a patch (`fix:`), a new token is a minor (`feat:`), a renamed or removed token is a major (`feat!:` or `BREAKING CHANGE`).
 - **Pull request titles are conventional commits.** Pull requests are squash-merged and the title becomes the commit message that semantic-release reads. Individual commits on a branch may be informal.

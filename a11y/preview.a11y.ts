@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectNoViolations, focusIsVisible, tab } from './helpers.ts';
+import { builtTokens, expectNoViolations, focusIsVisible, hexToRgb, tab } from './helpers.ts';
 
 // The preview page as built by `npm run build`. Loaded from disk: it only needs
 // its own index.html and tokens.css, so no server is required.
@@ -58,8 +58,9 @@ test.describe('keyboard', () => {
     await page.keyboard.press('ArrowRight');
     await expect(page.getByRole('radio', { name: 'Dark', exact: true })).toBeChecked();
     await expect(html).toHaveAttribute('data-theme', 'dark');
-    // The page background follows the chosen theme.
-    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(18, 18, 21)');
+    // The page background follows the chosen theme: the dark value from the build.
+    const { dark } = await builtTokens();
+    await expect(page.locator('body')).toHaveCSS('background-color', hexToRgb(dark.color.bg!.default!));
 
     // Back to "System" removes the explicit choice.
     await page.keyboard.press('ArrowRight');
@@ -88,4 +89,48 @@ test.describe('keyboard', () => {
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/#colors$/);
   });
+});
+
+test.describe('colour roles', () => {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`A9: the theme choice uses the accent colour, not the browser's default (${theme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(PAGE);
+      const expected = hexToRgb((await builtTokens())[theme].color.accent!.default!);
+      await expect(page.getByRole('radio', { name: 'System', exact: true })).toHaveCSS('accent-color', expected);
+    });
+
+    test(`A11: hovering the primary button strengthens the glow and keeps its colour (${theme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(PAGE);
+      const button = page.getByRole('button', { name: 'Primary action' });
+      const look = () =>
+        button.evaluate((el) => {
+          const style = getComputedStyle(el);
+          return { background: style.backgroundColor, shadow: style.boxShadow };
+        });
+      // A box-shadow reads as "<colour> <x> <y> <blur> <spread>"; the glow has a blur and an opacity.
+      const glow = (shadow: string) => {
+        const alpha = /rgba\([^)]*,\s*([\d.]+)\)/.exec(shadow);
+        const lengths = [...shadow.matchAll(/(-?[\d.]+)px/g)].map((m) => parseFloat(m[1]!));
+        return { alpha: alpha ? parseFloat(alpha[1]!) : shadow === 'none' ? 0 : 1, blur: lengths[2] ?? 0 };
+      };
+      const rest = await look();
+      expect(glow(rest.shadow).blur, 'the primary button glows at rest').toBeGreaterThan(0);
+      await button.hover();
+      await expect.poll(async () => (await look()).shadow).not.toBe(rest.shadow);
+      const hover = await look();
+      expect(hover.background).toBe(rest.background);
+      expect(glow(hover.shadow).blur).toBeGreaterThan(glow(rest.shadow).blur);
+      expect(glow(hover.shadow).alpha).toBeGreaterThan(glow(rest.shadow).alpha);
+    });
+
+    test(`A10: links use the link colour, not the button accent (${theme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(PAGE);
+      const link = (await builtTokens())[theme].color.link?.default;
+      expect(link, 'the build defines color.link.default').toBeDefined();
+      await expect(page.getByRole('link', { name: 'A link in body text' })).toHaveCSS('color', hexToRgb(link!));
+    });
+  }
 });
