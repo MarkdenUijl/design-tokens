@@ -52,17 +52,23 @@
     "accent": {
       "default": {
         "$value": "{primitive.color.horizon.blue}",
-        "$description": "Fill of primary actions such as buttons. Not for text or links."
-      },
-      "hover": {
-        "$value": "{primitive.color.horizon.blue-light}",
-        "$description": "Hover state of the accent fill."
+        "$description": "Fill of primary actions such as buttons. Not for text or links. Hover is shown with the glow, not with another colour."
       }
     },
     "edge": {
       "default": {
         "$value": "{primitive.color.horizon.blue}",
         "$description": "Accent edges, progress bars and markers."
+      }
+    },
+    "glow": {
+      "rest": {
+        "$value": "{primitive.color.horizon.blue-glow-soft}",
+        "$description": "Glow colour of elements that must stand out, such as the primary action, at rest. Decorative."
+      },
+      "hover": {
+        "$value": "{primitive.color.horizon.blue-glow-strong}",
+        "$description": "Stronger glow colour on hover. Decorative."
       }
     },
     "focus": {

@@ -26,6 +26,8 @@
   --oo-radius-sm: 0.25rem;
   --oo-radius-md: 0.5rem;
   --oo-radius-full: 9999px;
+  --oo-glow-blur-rest: 16px;
+  --oo-glow-blur-hover: 28px;
   --oo-color-bg-default: #f2f4f8;
   --oo-color-bg-surface: #ffffff;
   --oo-color-text-default: #101623;
@@ -37,8 +39,9 @@
   --oo-color-border-default: #4d72ba;
   --oo-color-border-subtle: #c8d7f3;
   --oo-color-accent-default: #4a7fe6;
-  --oo-color-accent-hover: #6e98eb;
   --oo-color-edge-default: #4a7fe6;
+  --oo-color-glow-rest: rgba(74, 127, 230, 0.35);
+  --oo-color-glow-hover: rgba(74, 127, 230, 0.6);
   --oo-color-focus-ring: #ae8411;
 }
 
@@ -56,8 +59,9 @@
     --oo-color-border-default: #80632c;
     --oo-color-border-subtle: #3b2f1a;
     --oo-color-accent-default: #f2b74a;
-    --oo-color-accent-hover: #f5c670;
     --oo-color-edge-default: #f2b74a;
+    --oo-color-glow-rest: rgba(242, 183, 74, 0.5);
+    --oo-color-glow-hover: rgba(242, 183, 74, 0.85);
     --oo-color-focus-ring: #5aa6f2;
   }
 }
@@ -75,7 +79,8 @@
   --oo-color-border-default: #80632c;
   --oo-color-border-subtle: #3b2f1a;
   --oo-color-accent-default: #f2b74a;
-  --oo-color-accent-hover: #f5c670;
   --oo-color-edge-default: #f2b74a;
+  --oo-color-glow-rest: rgba(242, 183, 74, 0.5);
+  --oo-color-glow-hover: rgba(242, 183, 74, 0.85);
   --oo-color-focus-ring: #5aa6f2;
 }

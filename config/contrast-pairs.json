@@ -12,7 +12,6 @@
     { "foreground": "color.link.hover", "background": "color.bg.default", "minimum": 4.5 },
     { "foreground": "color.link.hover", "background": "color.bg.surface", "minimum": 4.5 },
     { "foreground": "color.text.on-accent", "background": "color.accent.default", "minimum": 4.5 },
-    { "foreground": "color.text.on-accent", "background": "color.accent.hover", "minimum": 4.5 },
     { "foreground": "color.border.default", "background": "color.bg.default", "minimum": 3 },
     { "foreground": "color.border.default", "background": "color.bg.surface", "minimum": 3 },
     { "foreground": "color.edge.default", "background": "color.bg.default", "minimum": 3 },
@@ -20,5 +19,5 @@
     { "foreground": "color.focus.ring", "background": "color.bg.default", "minimum": 3 },
     { "foreground": "color.focus.ring", "background": "color.bg.surface", "minimum": 3 }
   ],
-  "decorative": ["color.border.subtle"]
+  "decorative": ["color.border.subtle", "color.glow.rest", "color.glow.hover"]
 }

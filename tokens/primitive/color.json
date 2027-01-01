@@ -33,6 +33,12 @@
         },
         "ink": {
           "$value": "#0a0a0a"
+        },
+        "amber-glow-soft": {
+          "$value": "#f2b74a80"
+        },
+        "amber-glow-strong": {
+          "$value": "#f2b74ad9"
         }
       },
       "horizon": {
@@ -50,9 +56,6 @@
         },
         "blue": {
           "$value": "#4a7fe6"
-        },
-        "blue-light": {
-          "$value": "#6e98eb"
         },
         "blue-text": {
           "$value": "#2b69e2"
@@ -74,6 +77,12 @@
         },
         "ink": {
           "$value": "#0a0a0a"
+        },
+        "blue-glow-soft": {
+          "$value": "#4a7fe659"
+        },
+        "blue-glow-strong": {
+          "$value": "#4a7fe699"
         }
       }
     }

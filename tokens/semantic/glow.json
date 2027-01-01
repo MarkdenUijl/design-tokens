@@ -1,0 +1,10 @@
+{
+  "glow": {
+    "blur": {
+      "$type": "dimension",
+      "$description": "Blur radius of the glow. Use with color.glow.rest and color.glow.hover, for example box-shadow: 0 0 var(--oo-glow-blur-rest) var(--oo-color-glow-rest).",
+      "rest": { "$value": { "value": 16, "unit": "px" } },
+      "hover": { "$value": { "value": 28, "unit": "px" } }
+    }
+  }
+}

@@ -20,6 +20,7 @@ const SHARED_SOURCES = [
   'tokens/semantic/typography.json',
   'tokens/semantic/spacing.json',
   'tokens/semantic/radius.json',
+  'tokens/semantic/glow.json',
 ];
 
 /**

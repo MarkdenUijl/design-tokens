@@ -38,6 +38,12 @@ export declare const tokens: {
     readonly "md": "0.5rem";
     readonly "full": "9999px";
   };
+  readonly "glow": {
+    readonly "blur": {
+      readonly "rest": "16px";
+      readonly "hover": "28px";
+    };
+  };
   readonly "light": {
     readonly "color": {
       readonly "bg": {
@@ -60,10 +66,13 @@ export declare const tokens: {
       };
       readonly "accent": {
         readonly "default": "#4a7fe6";
-        readonly "hover": "#6e98eb";
       };
       readonly "edge": {
         readonly "default": "#4a7fe6";
+      };
+      readonly "glow": {
+        readonly "rest": "rgba(74, 127, 230, 0.35)";
+        readonly "hover": "rgba(74, 127, 230, 0.6)";
       };
       readonly "focus": {
         readonly "ring": "#ae8411";
@@ -92,10 +101,13 @@ export declare const tokens: {
       };
       readonly "accent": {
         readonly "default": "#f2b74a";
-        readonly "hover": "#f5c670";
       };
       readonly "edge": {
         readonly "default": "#f2b74a";
+      };
+      readonly "glow": {
+        readonly "rest": "rgba(242, 183, 74, 0.5)";
+        readonly "hover": "rgba(242, 183, 74, 0.85)";
       };
       readonly "focus": {
         readonly "ring": "#5aa6f2";
