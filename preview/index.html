@@ -17,7 +17,7 @@
       line-height: var(--oo-font-line-height-normal);
     }
     main { max-width: 64rem; margin: 0 auto; padding: var(--oo-space-8) var(--oo-space-4); }
-    h1, h2, h3 { line-height: var(--oo-font-line-height-tight); }
+    h1, h2, h3 { font-family: var(--oo-font-family-display); line-height: var(--oo-font-line-height-tight); }
     h1 { font-size: var(--oo-font-size-2xl); margin: 0 0 var(--oo-space-2); }
     h2 { font-size: var(--oo-font-size-xl); margin: var(--oo-space-12) 0 var(--oo-space-4); }
     h3 { font-size: var(--oo-font-size-lg); margin: 0 0 var(--oo-space-4); }
@@ -28,7 +28,8 @@
     a:hover { color: var(--oo-color-link-hover); }
     /* Native controls such as radio buttons follow the accent instead of the browser's own colour. */
     input { accent-color: var(--oo-color-accent-default); }
-    :focus-visible { outline: 3px solid var(--oo-color-focus-ring); outline-offset: 2px; }
+    /* The glow is added to the focus ring, never instead of it. */
+    :focus-visible { outline: 3px solid var(--oo-color-focus-ring); outline-offset: 2px; box-shadow: 0 0 var(--oo-glow-blur-rest) var(--oo-color-glow-focus); }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     .grid { display: grid; gap: var(--oo-space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
@@ -69,6 +70,7 @@
       transition: box-shadow 0.2s;
     }
     .button:hover { box-shadow: 0 0 var(--oo-glow-blur-hover) var(--oo-color-glow-hover); }
+    .button:focus-visible { box-shadow: 0 0 var(--oo-glow-blur-rest) var(--oo-color-glow-focus); }
     @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
     label { display: block; font-weight: var(--oo-font-weight-medium); margin-bottom: var(--oo-space-1); }
     input[type="text"] {
