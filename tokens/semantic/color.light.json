@@ -2,23 +2,74 @@
   "color": {
     "$type": "color",
     "bg": {
-      "default": { "$value": "{primitive.color.gray.0}", "$description": "Page background." },
-      "surface": { "$value": "{primitive.color.gray.50}", "$description": "Raised areas such as cards and panels." }
+      "default": {
+        "$value": "{primitive.color.horizon.mist}",
+        "$description": "Page background."
+      },
+      "surface": {
+        "$value": "{primitive.color.horizon.white}",
+        "$description": "Raised areas such as cards and panels."
+      }
     },
     "text": {
-      "default": { "$value": "{primitive.color.gray.900}", "$description": "Body text and headings." },
-      "muted": { "$value": "{primitive.color.gray.600}", "$description": "Secondary text such as captions and metadata." },
-      "on-accent": { "$value": "{primitive.color.gray.0}", "$description": "Text on an accent background." }
+      "default": {
+        "$value": "{primitive.color.horizon.navy}",
+        "$description": "Body text and headings."
+      },
+      "muted": {
+        "$value": "{primitive.color.horizon.slate}",
+        "$description": "Secondary text such as captions and metadata."
+      },
+      "on-accent": {
+        "$value": "{primitive.color.horizon.ink}",
+        "$description": "Text on an accent background, such as a primary button."
+      },
+      "signal": {
+        "$value": "{primitive.color.horizon.ochre}",
+        "$description": "Small highlighted text such as labels, status words and timestamps."
+      }
+    },
+    "link": {
+      "default": {
+        "$value": "{primitive.color.horizon.blue-text}",
+        "$description": "Links in text."
+      },
+      "hover": {
+        "$value": "{primitive.color.horizon.blue-deep}",
+        "$description": "Hover state of a link."
+      }
     },
     "border": {
-      "default": { "$value": "{primitive.color.gray.500}", "$description": "Borders of components such as inputs and cards." }
+      "default": {
+        "$value": "{primitive.color.horizon.blue-dim}",
+        "$description": "Borders of interactive components such as inputs."
+      },
+      "subtle": {
+        "$value": "{primitive.color.horizon.blue-haze}",
+        "$description": "Decorative lines such as card outlines and dividers. Not for anything a user must see to operate the page."
+      }
     },
     "accent": {
-      "default": { "$value": "{primitive.color.blue.600}", "$description": "Primary actions and links." },
-      "hover": { "$value": "{primitive.color.blue.700}", "$description": "Hover state of the accent." }
+      "default": {
+        "$value": "{primitive.color.horizon.blue}",
+        "$description": "Fill of primary actions such as buttons. Not for text or links."
+      },
+      "hover": {
+        "$value": "{primitive.color.horizon.blue-light}",
+        "$description": "Hover state of the accent fill."
+      }
+    },
+    "edge": {
+      "default": {
+        "$value": "{primitive.color.horizon.blue}",
+        "$description": "Accent edges, progress bars and markers."
+      }
     },
     "focus": {
-      "ring": { "$value": "{primitive.color.blue.600}", "$description": "Keyboard focus indicator." }
+      "ring": {
+        "$value": "{primitive.color.horizon.gold}",
+        "$description": "Keyboard focus indicator."
+      }
     }
   }
 }
