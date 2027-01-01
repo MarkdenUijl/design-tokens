@@ -24,8 +24,10 @@
     p { margin: 0 0 var(--oo-space-4); }
     .muted { color: var(--oo-color-text-muted); }
     code { font-family: var(--oo-font-family-mono); font-size: var(--oo-font-size-sm); }
-    a { color: var(--oo-color-accent-default); }
-    a:hover { color: var(--oo-color-accent-hover); }
+    a { color: var(--oo-color-link-default); }
+    a:hover { color: var(--oo-color-link-hover); }
+    /* Native controls such as radio buttons follow the accent instead of the browser's own colour. */
+    input { accent-color: var(--oo-color-accent-default); }
     :focus-visible { outline: 3px solid var(--oo-color-focus-ring); outline-offset: 2px; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -38,7 +40,7 @@
       overflow-x: auto;
     }
     table { border-collapse: collapse; width: 100%; font-size: var(--oo-font-size-sm); }
-    th, td { text-align: left; padding: var(--oo-space-2) var(--oo-space-3); border-bottom: 1px solid var(--oo-color-border-default); vertical-align: middle; }
+    th, td { text-align: left; padding: var(--oo-space-2) var(--oo-space-3); border-bottom: 1px solid var(--oo-color-border-subtle); vertical-align: middle; }
     .swatch { display: inline-block; width: 2rem; height: 2rem; border-radius: var(--oo-radius-sm); border: 1px solid var(--oo-color-border-default); }
     tr.fail td { font-weight: var(--oo-font-weight-bold); }
     td code { white-space: nowrap; }
@@ -49,8 +51,8 @@
     @media (max-width: 40rem) {
       .scale li { grid-template-columns: 1fr; gap: var(--oo-space-1); }
     }
-    .bar { display: block; height: 1rem; background: var(--oo-color-accent-default); border-radius: var(--oo-radius-sm); }
-    .box { display: block; width: 4rem; height: 4rem; background: var(--oo-color-bg-surface); border: 2px solid var(--oo-color-accent-default); }
+    .bar { display: block; height: 1rem; background: var(--oo-color-edge-default); border-radius: var(--oo-radius-sm); }
+    .box { display: block; width: 4rem; height: 4rem; background: var(--oo-color-bg-surface); border: 2px solid var(--oo-color-edge-default); }
 
     .examples { display: flex; flex-wrap: wrap; gap: var(--oo-space-6); align-items: flex-start; }
     .button {
