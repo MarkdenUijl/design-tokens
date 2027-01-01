@@ -1,7 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildAll } from '../build/run.ts';
 
 const ROOT = new URL('../', import.meta.url);
 
@@ -12,8 +11,8 @@ const FONT_FILES = ['display', 'text', 'mono'].flatMap((family) =>
 );
 
 describe('npm package', () => {
-  it('P1: contains only the public files: the CSS, the JS module, its types, and the fonts with their licence', async () => {
-    await buildAll();
+  it('P1: contains only the public files: the CSS, the JS module, its types, and the fonts with their licence', () => {
+    // dist/ is built once by test/global-setup.ts.
     const output = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
       cwd: ROOT,
       encoding: 'utf8',

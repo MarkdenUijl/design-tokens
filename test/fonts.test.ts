@@ -1,14 +1,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { buildAll } from '../build/run.ts';
 
 // The built tokens.css declares the Red Hat fonts with @font-face. Every
 // declaration must point to a file that is really there, next to tokens.css.
 const DIST = new URL('../dist/', import.meta.url);
 let css: string;
 
-beforeAll(async () => {
-  await buildAll();
+beforeAll(() => {
+  // dist/ is built once by test/global-setup.ts.
   css = readFileSync(new URL('tokens.css', DIST), 'utf8');
 });
 
