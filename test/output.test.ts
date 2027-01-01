@@ -45,6 +45,14 @@ describe('real token output', () => {
     expect(colours('dark')).toEqual(colours('light'));
   });
 
+  it('O9: defines the colour roles of version 2 in both themes', () => {
+    const roles = ['color.link.default', 'color.link.hover', 'color.text.signal', 'color.edge.default', 'color.border.subtle'];
+    for (const theme of THEMES) {
+      const paths = byTheme[theme].map((t) => t.path);
+      expect(roles.filter((role) => !paths.includes(role)), `missing in ${theme}`).toEqual([]);
+    }
+  });
+
   it('O7: exposes exactly font, space, radius, light and dark at the top of the JS module', () => {
     expect(Object.keys(data).sort()).toEqual(['dark', 'font', 'light', 'radius', 'space']);
   });

@@ -31,3 +31,19 @@ export async function focusIsVisible(page: Page): Promise<boolean> {
     return style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0;
   });
 }
+
+/** A #rrggbb colour as the rgb(...) string that getComputedStyle reports. */
+export function hexToRgb(hex: string): string {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+type ThemeColours = { color: Record<string, Record<string, string>> };
+
+/** The built token values (dist/index.js), so tests do not repeat colour values. */
+export async function builtTokens(): Promise<{ light: ThemeColours; dark: ThemeColours }> {
+  const module = (await import(new URL('../dist/index.js', import.meta.url).href)) as {
+    tokens: { light: ThemeColours; dark: ThemeColours };
+  };
+  return module.tokens;
+}
