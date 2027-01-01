@@ -31,6 +31,7 @@ Releases are fully automated after a merge to `main` (ADR 0001).
 - Do not commit, push, create branches or open pull requests. The maintainer does this himself with GitHub Desktop. Suggest a commit message or pull request title instead.
 - Do not rename or remove tokens, change contrast requirements or change the token structure without explicit instruction. These are design decisions.
 - Contrast calculation, the version-to-path logic, the npm source and the release configuration are written test-first: the maintainer specifies the expected outcomes; an assistant may help implement them, but must not change the expected values to make tests pass.
+- Do not subset, convert or edit the Red Hat font files: the SIL Open Font License reserves the name "Red Hat" for the unmodified fonts.
 - Do not add dependencies without saying why, and do not approve install scripts (`allowScripts`) without review.
 - Do not rename `.github/workflows/release.yml`: npm's trusted publisher is tied to that file name.
 - Do not edit accepted ADRs. A changed decision becomes a new ADR that supersedes the old one.
