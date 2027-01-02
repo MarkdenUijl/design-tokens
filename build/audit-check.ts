@@ -10,7 +10,7 @@ export interface AcceptedAdvisory {
   package: string;
   /** Why it does not affect this project. */
   reason: string;
-  /** Date (YYYY-MM-DD) on which the acceptance must be reviewed again. */
+  /** First day of a month (YYYY-MM-DD) on which the acceptance is reviewed again. */
   reviewBy: string;
 }
 
@@ -21,7 +21,7 @@ export interface AuditReport {
 
 /**
  * Returns one message per problem; an empty list means the audit passes.
- * today is the current date as YYYY-MM-DD; a review date is still valid on the day itself.
+ * today is the current date as YYYY-MM-DD; a review date is due on the day itself.
  */
 export function checkAudit(report: AuditReport, accepted: AcceptedAdvisory[], today: string): string[] {
   // Each advisory once, with the package it is in. A string in "via" only
@@ -42,14 +42,30 @@ export function checkAudit(report: AuditReport, accepted: AcceptedAdvisory[], to
   for (const a of accepted) {
     const label = `${a.id} (${a.package})`;
     if (a.reason.trim() === '') errors.push(`${label}: the acceptance has no reason`);
-    const validDate = /^\d{4}-\d{2}-\d{2}$/.test(a.reviewBy) && !Number.isNaN(Date.parse(a.reviewBy));
-    if (!validDate) errors.push(`${label}: reviewBy must be a date as YYYY-MM-DD, not "${a.reviewBy}"`);
+    const dateError = reviewDateError(a.reviewBy);
+    if (dateError) errors.push(`${label}: ${dateError}`);
     if (!found.has(a.id)) {
       errors.push(`${label} no longer occurs; remove it from the list`);
-    } else if (validDate && today > a.reviewBy) {
-      // Dates as YYYY-MM-DD compare correctly as text.
-      errors.push(`${label}: review date ${a.reviewBy} has passed; review it and set a new date`);
+    } else if (!dateError && isDue(a.reviewBy, today)) {
+      errors.push(`${label}: review date ${a.reviewBy} has come; review it and set a new date`);
     }
   }
   return errors;
+}
+
+/**
+ * Checks a review date: YYYY-MM-DD and the first day of a month, so that all
+ * reviews fall on the monthly review. Returns a message, or undefined if valid.
+ */
+export function reviewDateError(reviewBy: string): string | undefined {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(reviewBy) || Number.isNaN(Date.parse(reviewBy))) {
+    return `reviewBy must be a date as YYYY-MM-DD, not "${reviewBy}"`;
+  }
+  if (!reviewBy.endsWith('-01')) return `reviewBy must be the first day of a month, not ${reviewBy}`;
+  return undefined;
+}
+
+/** A review date is due on the day itself; dates as YYYY-MM-DD compare correctly as text. */
+export function isDue(reviewBy: string, today: string): boolean {
+  return today >= reviewBy;
 }
