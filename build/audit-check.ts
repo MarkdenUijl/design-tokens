@@ -23,6 +23,33 @@ export interface AuditReport {
  * Returns one message per problem; an empty list means the audit passes.
  * today is the current date as YYYY-MM-DD; a review date is still valid on the day itself.
  */
-export function checkAudit(_report: AuditReport, _accepted: AcceptedAdvisory[], _today: string): string[] {
-  throw new Error('Not implemented yet');
+export function checkAudit(report: AuditReport, accepted: AcceptedAdvisory[], today: string): string[] {
+  // Each advisory once, with the package it is in. A string in "via" only
+  // names another vulnerable package, whose own advisories are listed there.
+  const found = new Map<string, string>();
+  for (const { via } of Object.values(report.vulnerabilities)) {
+    for (const entry of via) {
+      if (typeof entry === 'string') continue;
+      found.set(entry.url.split('/').pop()!, entry.name);
+    }
+  }
+
+  const errors: string[] = [];
+  const acceptedIds = new Set(accepted.map((a) => a.id));
+  for (const [id, pkg] of found) {
+    if (!acceptedIds.has(id)) errors.push(`${id} (${pkg}) is not accepted`);
+  }
+  for (const a of accepted) {
+    const label = `${a.id} (${a.package})`;
+    if (a.reason.trim() === '') errors.push(`${label}: the acceptance has no reason`);
+    const validDate = /^\d{4}-\d{2}-\d{2}$/.test(a.reviewBy) && !Number.isNaN(Date.parse(a.reviewBy));
+    if (!validDate) errors.push(`${label}: reviewBy must be a date as YYYY-MM-DD, not "${a.reviewBy}"`);
+    if (!found.has(a.id)) {
+      errors.push(`${label} no longer occurs; remove it from the list`);
+    } else if (validDate && today > a.reviewBy) {
+      // Dates as YYYY-MM-DD compare correctly as text.
+      errors.push(`${label}: review date ${a.reviewBy} has passed; review it and set a new date`);
+    }
+  }
+  return errors;
 }
