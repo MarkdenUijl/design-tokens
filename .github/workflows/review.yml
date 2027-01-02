@@ -1,0 +1,40 @@
+name: Dependency review
+
+# On the first day of every month (portfolio ADR 0005): one issue that collects
+# every accepted advisory and override whose review date has come, and any new
+# finding, so all reviews happen on one day. Can also be started by hand.
+on:
+  schedule:
+    - cron: '17 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  review:
+    name: Monthly dependency review
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Collect everything that needs review
+        run: npm run review:dependencies
+
+      - name: Open the review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          jq -r '.body' review.json > review-body.md
+          gh issue create --title "$(jq -r '.title' review.json)" --body-file review-body.md
