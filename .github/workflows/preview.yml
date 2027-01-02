@@ -18,8 +18,14 @@ permissions:
 jobs:
   preview:
     name: Preview deployment
-    # Secrets are not available to pull requests from forks.
-    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    # Secrets are not available to pull requests from forks, nor to pull
+    # requests opened by Dependabot. Dependabot updates only build tooling, so
+    # they need no preview; and keeping the Cloudflare token away from freshly
+    # updated packages is safer than giving Dependabot its own copy.
+    if: >-
+      github.event.action != 'closed'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -71,7 +77,10 @@ jobs:
 
   cleanup:
     name: Delete preview
-    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.action == 'closed'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
