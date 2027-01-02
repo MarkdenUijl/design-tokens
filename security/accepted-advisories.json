@@ -1,0 +1,341 @@
+{
+  "$description": "Accepted npm audit findings in build and development dependencies (portfolio ADR 0005, layer 2). Each entry needs a reason and a review date; scripts/check-audit.ts fails on findings not listed here, on entries that no longer occur and on passed review dates. Runtime dependencies are never accepted here.",
+  "advisories": [
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "severity": "moderate",
+      "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update. It only matches file patterns from this repository's own package.json.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-ph72-6qx5-m2gq",
+      "package": "glob",
+      "severity": "moderate",
+      "title": "Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update. It only matches file patterns from this repository's own package.json.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "package": "glob",
+      "severity": "moderate",
+      "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update. It only matches file patterns from this repository's own package.json.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-w4g8-mp59-hhc3",
+      "package": "glob",
+      "severity": "low",
+      "title": "Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update. It only matches file patterns from this repository's own package.json.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "severity": "moderate",
+      "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update. It only matches file patterns from this repository's own package.json.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "severity": "moderate",
+      "title": "minimatch has potential denial of service via globparts amplification",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update. It only matches file patterns from this repository's own package.json.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "severity": "moderate",
+      "title": "postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update. It is used by npm query, which the release does not run.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-fc4x-77cm-c82f",
+      "package": "promzard",
+      "severity": "high",
+      "title": "promzard context property names allow JavaScript code injection",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update. It is used by npm init, which the release does not run.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-25mm-r35j-6hgm",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-2h56-6pjq-xv8m",
+      "package": "tar",
+      "severity": "low",
+      "title": "node-tar: A header with a checksum of 8 digits fails, so the parser reads the body of the entry as headers and shows entries that other tar programs do not show",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-343g-5v7x-x325",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-3wwj-8j6r-q339",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-4pf9-5fpx-xmr6",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-5mp5-f8vr-fwgg",
+      "package": "tar",
+      "severity": "moderate",
+      "title": "node-tar: Oversized PAX header is silently ignored, causing a parser differential that hides archive entries from other tar implementations",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-5vw7-xqq4-x9hg",
+      "package": "tar",
+      "severity": "moderate",
+      "title": "node-tar: Quadratic splitPrefix() on header re-encode (delete / create @archive) enables O(N^2) CPU-amplification DoS from untrusted archive bytes",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-6wwr-g865-f46r",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Nested symlink target can escape node-tar extraction root",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-72fp-85cc-g945",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-7c32-79xj-j3jp",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-8282-h5g3-523j",
+      "package": "tar",
+      "severity": "moderate",
+      "title": "node-tar ignores the ustar path prefix when the version field isn't '00', unlike GNU tar and Python",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-844h-fxvq-x544",
+      "package": "tar",
+      "severity": "moderate",
+      "title": "node-tar prefers a PAX path over a preceding GNU long name, unlike Python tarfile",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-9239-v992-p74f",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-98v3-7xjr-fg83",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-9hmx-4f52-v64x",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-9pfw-68pj-348w",
+      "package": "tar",
+      "severity": "low",
+      "title": "node-tar: PAX record key with leading whitespace is honored by GNU tar but ignored by node-tar, causing an entry-name differential",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-ffhw-4r4q-5cwv",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-fv35-hr65-fh5c",
+      "package": "tar",
+      "severity": "moderate",
+      "title": "node-tar: Archive paths of repeated `c:` roots cost quadratic CPU on extraction",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-gvrf-jx37-rjv5",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-hjrx-998g-jwmr",
+      "package": "tar",
+      "severity": "low",
+      "title": "node-tar does not consume GNU oldgnu sparse (typeflag 'S') continuation blocks, causing an entry-framing differential",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-hqgx-p3r3-2cfg",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-jmj2-9c5q-vw73",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-mhqm-9wj8-w7r4",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-mpg7-vg3p-wc3m",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite \u2192 npm postinstall RCE on Windows)",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-p4w4-63wp-74wq",
+      "package": "tar",
+      "severity": "moderate",
+      "title": "node-tar: Trailing-slash regular-file header coerced to Directory discards native size, smuggling body bytes as extra entries past GNU tar",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-p96f-8xj2-g85p",
+      "package": "tar",
+      "severity": "moderate",
+      "title": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling ",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-ph3c-p786-j4rp",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-q375-c72j-q2hj",
+      "package": "tar",
+      "severity": "low",
+      "title": "node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode()",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-qm2x-gh7j-rqqf",
+      "package": "tar",
+      "severity": "moderate",
+      "title": "node-tar: After a header the parser refuses, its body is read as headers and its PAX fields go to the next entry",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-qv2w-fc3h-pm27",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-rgjp-p5j7-w36x",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-wpwg-r92p-fjjh",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    },
+    {
+      "id": "GHSA-xm6h-2993-3ch9",
+      "package": "tar",
+      "severity": "high",
+      "title": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth \u2014 uncatchable OOM process kill",
+      "reason": "It is in the npm CLI that semantic-release bundles (@semantic-release/npm). That copy of npm only packs and publishes this repository's own files in the release workflow; it never installs or unpacks archives from elsewhere. It cannot be updated from this repository and is fixed when npm releases an update.",
+      "reviewBy": "2027-04-01"
+    }
+  ]
+}
