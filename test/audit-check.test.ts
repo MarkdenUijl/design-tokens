@@ -47,14 +47,22 @@ describe('checkAudit', () => {
 
   it('D5: fails on an accepted finding whose review date has passed', () => {
     expect(checkAudit(tarReport, [accept('GHSA-25mm-r35j-6hgm', 'tar', '2027-01-01')], TODAY)).toEqual([
-      'GHSA-25mm-r35j-6hgm (tar): review date 2027-01-01 has passed; review it and set a new date',
+      'GHSA-25mm-r35j-6hgm (tar): review date 2027-01-01 has come; review it and set a new date',
     ]);
   });
 
-  it('D6: still passes on the review date itself, and fails the day after', () => {
-    const accepted = [accept('GHSA-25mm-r35j-6hgm', 'tar', '2027-01-02')];
-    expect(checkAudit(tarReport, accepted, '2027-01-02')).toEqual([]);
-    expect(checkAudit(tarReport, accepted, '2027-01-03')).toHaveLength(1);
+  it('D6: is due on the review date itself, so the monthly review on the first reports it', () => {
+    const accepted = [accept('GHSA-25mm-r35j-6hgm', 'tar', '2027-02-01')];
+    expect(checkAudit(tarReport, accepted, '2027-01-31')).toEqual([]);
+    expect(checkAudit(tarReport, accepted, '2027-02-01')).toEqual([
+      'GHSA-25mm-r35j-6hgm (tar): review date 2027-02-01 has come; review it and set a new date',
+    ]);
+  });
+
+  it('D10: accepts review dates only on the first day of a month, so reviews are collected', () => {
+    expect(checkAudit(tarReport, [accept('GHSA-25mm-r35j-6hgm', 'tar', '2027-04-02')], TODAY)).toEqual([
+      'GHSA-25mm-r35j-6hgm (tar): reviewBy must be the first day of a month, not 2027-04-02',
+    ]);
   });
 
   it('D7: counts an advisory once, even when it is reported for several packages', () => {
