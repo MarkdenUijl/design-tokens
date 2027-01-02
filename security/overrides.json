@@ -1,0 +1,13 @@
+{
+  "$description": "npm overrides in package.json (portfolio ADR 0005, layer 2). Each override is recorded with the package that asks for the older version and the range it asked for; scripts/check-audit.ts fails when an override is not recorded, when that range changes, when the dependent no longer needs the package, and on the review date (the first of a month).",
+  "overrides": [
+    {
+      "package": "ws",
+      "version": "^8.23.4",
+      "dependent": "miniflare",
+      "dependentRange": "8.23.1",
+      "reason": "miniflare (used by wrangler) pins ws to exactly 8.23.1, which has four advisories (GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525), fixed in 8.23.4. Build, wrangler deploy and wrangler preview were checked with 8.23.4. Remove the override when miniflare asks for a fixed version itself.",
+      "reviewBy": "2027-04-01"
+    }
+  ]
+}
