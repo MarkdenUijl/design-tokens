@@ -1,0 +1,28 @@
+# Dependency updates (portfolio ADR 0005, layer 4). Security updates are opened
+# as soon as GitHub knows of a fix; version updates once a month, grouped, so
+# each goes through one review. The commit prefixes keep the pull request
+# titles conventional and never trigger a release: build(deps) and ci(deps).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      github-actions:
+        patterns: ['*']

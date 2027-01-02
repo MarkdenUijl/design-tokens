@@ -33,6 +33,7 @@ Releases are fully automated after a merge to `main` (ADR 0001).
 - Contrast calculation, the version-to-path logic, the npm source and the release configuration are written test-first: the maintainer specifies the expected outcomes; an assistant may help implement them, but must not change the expected values to make tests pass.
 - Do not subset, convert or edit the Red Hat font files: the SIL Open Font License reserves the name "Red Hat" for the unmodified fonts.
 - Do not add dependencies without saying why, and do not approve install scripts (`allowScripts`) without review.
+- Dependency findings and npm overrides follow portfolio ADR 0005: record every accepted advisory in `security/accepted-advisories.json` and every override in `security/overrides.json`, with a reason and a review date on the first day of a month. Never accept a finding in a runtime dependency.
 - Do not rename `.github/workflows/release.yml`: npm's trusted publisher is tied to that file name.
 - Do not edit accepted ADRs. A changed decision becomes a new ADR that supersedes the old one.
 
