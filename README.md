@@ -148,11 +148,17 @@ Pull request titles must be [conventional commits](https://www.conventionalcommi
 
 ## Security
 
-**Published package.** The package has no runtime dependencies: it contains only generated CSS and a JavaScript module. CI runs `npm audit --omit=dev --audit-level=moderate` on every pull request, so a vulnerable runtime dependency would block the merge. Releases are published from GitHub Actions with trusted publishing and provenance, and `npm audit signatures` checks the signatures of the installed dependencies before every release.
+This repository follows the dependency security policy in portfolio ADR 0005. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
-**Build tooling.** `npm audit` without `--omit=dev` reports findings in the npm CLI that semantic-release uses to publish (`tar`, `minimatch`, `promzard` and other packages that npm ships with itself). They cannot be updated from this repository and are fixed when npm releases an update. They run only in CI, on this repository's own files; the affected functions (unpacking untrusted archives, `npm init` prompts) are not used. Do not run `npm audit fix --force`: it would downgrade semantic-release by several majors.
+**Published package.** The package has no runtime dependencies: it contains only generated CSS, a JavaScript module and the fonts. CI runs `npm audit --omit=dev` on every pull request, so any known vulnerability in a runtime dependency, of any severity, blocks the merge. Releases are published from GitHub Actions with trusted publishing and provenance, publishing tokens are disallowed on npm, and `npm audit signatures` checks the signatures of the installed dependencies before every release.
+
+**Build tooling.** Every `npm audit` finding in the build and development dependencies is either fixed or accepted in [`security/accepted-advisories.json`](security/accepted-advisories.json), with a reason and a review date. `npm run check:audit` (also in CI) fails on a finding that is not listed, on a listed advisory that no longer occurs and on a review date that has come. Review dates are always the first day of a month: on that day the Dependency review workflow opens one issue that collects everything due.
+
+**Overrides.** When a vulnerable transitive dependency can be fixed by forcing a newer version (npm `overrides` in `package.json`), the override is recorded in [`security/overrides.json`](security/overrides.json) with the package that asks for the old version and the range it asked for. The same check fails when an override is not recorded, when that package starts asking for another range (time to see whether the override is still needed), when it no longer depends on the package, and on the review date. Currently `ws` is overridden to `^8.23.4`, because `miniflare` pins 8.23.1. Most accepted findings are in the copy of npm that semantic-release bundles; they cannot be updated from this repository. Do not run `npm audit fix --force`: it would downgrade semantic-release by several majors.
 
 **Install scripts.** Only dependencies listed in `allowScripts` in `package.json` may run install scripts: `esbuild` (used by Vitest) and `workerd` (used by Wrangler). Review any new entry before approving it with `npm install-scripts approve <package>`.
+
+**Updates.** Dependabot opens security updates as soon as they are available, and once a month one grouped pull request for the npm dependencies and one for the GitHub Actions. They go through the same checks and review as any other pull request.
 
 ## AI assistance
 

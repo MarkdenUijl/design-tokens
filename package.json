@@ -45,7 +45,9 @@
     "typecheck": "tsc",
     "test:a11y": "npm run build && npm run build:fixture && playwright test",
     "build:fixture": "node scripts/fixture-site.ts",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "check:audit": "node scripts/check-audit.ts",
+    "review:dependencies": "node scripts/check-audit.ts --report review.json"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -87,5 +89,8 @@
     "esbuild@0.28.2": true,
     "workerd@1.20261208.1": true,
     "fsevents": false
+  },
+  "overrides": {
+    "ws": "^8.23.4"
   }
 }

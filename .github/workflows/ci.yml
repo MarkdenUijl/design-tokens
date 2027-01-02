@@ -12,6 +12,7 @@ jobs:
   checks:
     name: Build and test
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
 
@@ -27,7 +28,13 @@ jobs:
       # build-time findings (in tooling such as Style Dictionary) are accepted
       # on purpose; see "Security" in the README.
       - name: Audit runtime dependencies
-        run: npm audit --omit=dev --audit-level=moderate
+        run: npm audit --omit=dev
+
+      # Build and development dependencies: every finding must be accepted in
+      # security/accepted-advisories.json with a reason and a review date
+      # (portfolio ADR 0005). New, vanished and expired entries fail this step.
+      - name: Check build dependencies against accepted advisories
+        run: npm run check:audit
 
       - name: Typecheck
         run: npm run typecheck
@@ -46,6 +53,7 @@ jobs:
   accessibility:
     name: Accessibility
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
 
@@ -68,6 +76,7 @@ jobs:
   workflows:
     name: Lint workflows
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
 

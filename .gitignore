@@ -141,3 +141,7 @@ dist
 # Playwright reports
 playwright-report/
 test-results/
+
+# Output of npm run review:dependencies
+review.json
+review-body.md
